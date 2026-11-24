@@ -47,5 +47,6 @@ Send one researched message, one optional follow-up, and log replies, qualified 
 - `prospects.csv`: starter template only; copy into `private/` or your private spreadsheet before adding personal/customer data. Never commit real contact history, objections or invoices.
 - `QA.md`: actual checks completed and outstanding gates.
 - Public `uk-export-terms.html`: customer-facing scope linked from proposal/general policies.
+- `../sellbird/`: optional outreach tooling — a Sellbird config for this ICP, the first-email rules, and the CSV→Studio bridge with its test. See `../sellbird/README.md`. It changes nothing about the manual gates above; it only automates discovery and drafting.
 
 Production hosting excludes `operations/` and `scripts/` via GitHub Pages `_config.yml`. This is not access control: repository files may still be public on GitHub, so never store confidential data here.

@@ -1,0 +1,161 @@
+# Sellbird config for dmwebserv / dmwebservices.co.uk — UK local-business websites.
+#
+# Put this file in the Sellbird checkout as `sellbird.local.yaml` (next to
+# `sellbird.yaml`). That file is gitignored by Sellbird and always wins over the
+# tracked template, so a `git pull` in the Sellbird checkout never touches it.
+#
+#   cp operations/sellbird/sellbird.local.yaml ~/sellbird/sellbird.local.yaml
+#
+# Fill every [SQUARE BRACKET] before running `sellbird status`. Nothing is
+# sent until you approve each email in the Outbox (require_approval: true).
+#
+# This file contains no personal data and no credentials. Secrets go in the
+# Sellbird `.env`, never here.
+
+persona:
+  name: "Danny Manning"
+  company: "dmwebservices"
+  role: "Web designer"
+  email: "[SENDING-ADDRESS@YOUR-SENDING-DOMAIN]"
+  linkedin: ""                      # optional; leave blank rather than guess a URL
+  tone: "plain, specific, friendly, unhurried; a UK sole trader writing to another small business"
+
+product:
+  name: "dmwebservices websites"
+  description: >-
+    Simple, fast, professional websites for local trades, sole traders and small
+    businesses — built by one UK designer. Domain setup, business email and
+    optional ongoing upkeep. Client owns the domain and hosting accounts.
+  pricing: "£200 one-page Starter; £450 multi-section Business; optional £30/month care plan"
+  key_benefits:
+    - "One decision-maker builds and supports the site — no agency relay"
+    - "Fast on phones, where most local searches happen"
+    - "Domain, email and launch handled, with the client owning the accounts"
+    - "Fixed scope and a written quote before any work starts"
+  objection_responses:
+    "too expensive": "The Starter is £200 one-off for a single page. If that's the wrong shape for now, tell me and I'll say so rather than talk you into it."
+    "already have a website": "Then keep it — I'd only suggest a change if something specific is costing you enquiries. What would you want it to do better?"
+    "not interested": "No problem at all. I won't follow up again unless you ask me to."
+    "no time": "Fair enough — most of the work is mine, not yours. If it's useful later, the offer stands."
+    "can do it myself with a builder": "You can. I'm only worth it if you'd rather not spend the evenings on it. If you would, a builder is the right call."
+    "who are you / where based": "I'm Danny, an independent web designer based in the UK. Small local sites are the whole of what I do."
+  offer:
+    # The first-email close. It must be something you can really deliver.
+    primary: "A free, no-obligation homepage mockup for your business"
+    entry: "a free design mockup of your homepage, using your own photos and details"
+    entry_ideas:
+      - "a free one-page mockup of your homepage, ready to look at on your phone"
+      - "a short written list of the three things I'd fix first on your current site"
+      - "a free mockup of a one-page site for one service you want more of"
+    goal: "get_reply"
+    booking_method: "ask_preference"
+    booking_url: ""
+    meeting_duration: "20 minutes"
+    meeting_owner: "Danny Manning"
+
+icp:
+  industries:
+    # Describe the trade, not the keyword: this drives discovery searches.
+    - "roofing contractor"
+    - "plasterer"
+    - "painting and decorating"
+    - "electrical contractor"
+    - "plumbing and heating"
+    - "landscaping and gardening"
+    - "cleaning company"
+    - "car valeting and detailing"
+    - "joinery and carpentry"
+    - "small removals company"
+  company_size: "1-20 employees (owner-run)"
+  titles:
+    - "Owner"
+    - "Director"
+    - "Managing Director"
+    - "Proprietor"
+  geography:
+    - "Croydon"
+    - "Purley"
+    - "Sutton"
+    - "Caterham"
+    - "Warlingham"
+    - "Redhill"
+    - "Reigate"
+    - "Bromley"
+  # Discovery needs coordinates + radius per geography. Format: "lat,lng,radius_km".
+  # Landmarks are fine for a radius search; these are town-centre approximations,
+  # confirm one on `sellbird discover --estimate` before spending anything.
+  geo_coordinates:
+    "Croydon": "51.3762,-0.0982,8"
+    "Purley": "51.3385,-0.1143,5"
+    "Sutton": "51.3618,-0.1945,6"
+    "Caterham": "51.2823,-0.0786,6"
+    "Warlingham": "51.3083,-0.0555,5"
+    "Redhill": "51.2396,-0.1700,7"
+    "Reigate": "51.2370,-0.2057,6"
+    "Bromley": "51.4039,0.0198,7"
+  # A company hiring a "marketing assistant" is in-market for a proper website.
+  hiring_signals:
+    - "marketing"
+    - "social media"
+
+channels:
+  email:
+    enabled: true
+    provider: "gmail"               # dedicated sending mailbox, not danny@dmwebservices.co.uk
+    max_daily_sends: 20             # ceiling, not a target; start well below the default 50
+    per_inbox_daily_cap: 10
+    require_approval: true          # keep this on
+    send_to_risky: false            # never email a catch-all guess
+    min_write_score: 45             # ignore weak-fit companies instead of writing to them
+    max_bounce_rate: 0.03           # stop everything above 3%
+    follow_ups: true                # one follow-up is inside your uk-export playbook
+    link_domains:
+      - "dmwebservices.co.uk"
+    warmup:
+      start_date: ""                # YYYY-MM-DD, the day warmup starts on the new domain
+      min_days: 21                  # your uk-export playbook says 7-10 day follow-ups; mail readiness comes first
+      start_sends: 3
+      daily_increase: 2
+    send_window:
+      start: "09:00"
+      end: "16:30"
+      weekdays_only: true
+      recipient_timezone: true      # all prospects are UK, so this is your time zone
+    signature:
+      logo: ""                      # plain text lands better on a cold mailbox
+
+usage:
+  max_daily_claude_percent: 60      # leave most of your plan for real work
+  heartbeat_interval_minutes: 30
+  quiet_hours:
+    start: "18:00"
+    end: "08:00"
+    timezone: "Europe/London"
+
+compliance:
+  postal_address: "[YOUR BUSINESS POSTAL ADDRESS]"   # required by CAN-SPAM; also good practice under UK PECR
+  opt_out_line: "If this isn't useful, just say so and I won't email again."
+  # Never email these. Existing customers, suppliers and anyone who has said no.
+  do_not_contact:
+    - "dmwebservices.co.uk"
+    # - "existing-client.example"
+  precleared:
+    # UK PECR: a sole trader or partnership makes a business address "personal
+    # data" (consent), while a limited company does not. This check is the
+    # per-recipient answer, so turn it on for a UK list.
+    enabled: true
+    sender_country: "GB"
+    address_source: "scraped"       # the company's own website or a public listing
+    prospect_country: "GB"
+
+writer:
+  # The first-email and reply rules. Copy dm_email_rules.md into the Sellbird
+  # skills/ folder too; a missing file stops the Writer rather than falling
+  # back to the built-in shape.
+  email_rules: "skills/dm_email_rules.md"
+  # Every first email must have something concrete to say about this company.
+  # Nothing to say = no draft, rather than a vague "hope this finds you well".
+  require_tip: true
+
+# No handoff: a "yes" lands in Conversations as "said yes to your offer" and
+# you take over with operations/uk-export/templates/agreement-and-invoices.md.
