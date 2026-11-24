@@ -112,10 +112,17 @@ channels:
     link_domains:
       - "dmwebservices.co.uk"
     warmup:
+      # For the SEPARATE sending domain only. Leave blank until its warmup
+      # starts; the main domain below is not used for cold email.
       start_date: ""                # YYYY-MM-DD, the day warmup starts on the new domain
       min_days: 21                  # your uk-export playbook says 7-10 day follow-ups; mail readiness comes first
       start_sends: 3
       daily_increase: 2
+      # Verified 2026-11-24: dmwebservices.co.uk signs with s1-ionos/s2-ionos.
+      # `sellbird warmup` only probes the common selectors and reports "no DKIM"
+      # otherwise, so set this if you check the main domain with Sellbird.
+      # Replace with the new sending domain's selector once it exists.
+      dkim_selector: "s1-ionos"
     send_window:
       start: "09:00"
       end: "16:30"

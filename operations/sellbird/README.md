@@ -5,8 +5,34 @@ maker, verifies one address, writes a first email, sends it from your own mailbo
 reads replies. It is **not** a CRM, a proposal tool, an invoice tool or a website
 builder. Studio already covers that half. The plan below joins the two.
 
-Assessed against `ethanplusai/sellbird` at `b212385` (18 November 2026). AGPL-3.0
+Assessed against `ethanplusai/sellbird` at `b212385` (18 November 2026), then
+**installed and run** on Python 3.11 with the config in this folder. AGPL-3.0
 from 0.4.0; you run it, you do not resell it.
+
+## What was actually verified, and what you still have to do
+
+Verified here, on a real install:
+
+| Check | Result |
+|---|---|
+| `pip install -e .` from the git checkout | Works. PyPI `sellbird` is **0.0.1 and unrelated** — never `pip install sellbird`. |
+| `sellbird status`, `signals --confirm free`, `profile`, `export` | Work. 26 signals confirmed; export produced the real CSV. |
+| Config in this folder against `sellbird.load_config()` | Valid, and the email rules load under the length limit. |
+| `sellbird export` → `scripts/sellbird-to-studio.py` | Works on real output, with the fixes noted below. |
+| Bridged JSON through Studio's real `validate()` + import handler + render | Works (2 of 3 test rows; the opted-out one is correctly absent). |
+| Dashboard on `127.0.0.1:5555` | Serves, API returns prospects and next steps. Refuses any non-loopback bind. |
+| `sellbird run` with no Claude/Codex CLI | Pauses with "Nothing was sent or changed", retries in 30 min. |
+| `sellbird warmup` against the real domain | Ran; found DKIM on `s1-ionos` (see below). |
+
+Not possible from here, so still yours:
+
+| Blocker | What you need |
+|---|---|
+| **A Claude Pro/Max or ChatGPT plan, signed in** | `claude login`, or `npm install -g @openai/codex` then `codex login`. Without it Sellbird cannot draft or classify a single email. This is the one hard requirement. |
+| **Discovery** | Overpass (the free OpenStreetMap source) is unreachable from this sandbox, and it is thin for UK trades anyway. Expect most of your list to come from a paid provider; Serper's 2,500 free queries is the cheapest start. |
+| **A Gmail/Workspace sending mailbox** | Google Cloud project, OAuth *Desktop app* client, `GMAIL_CLIENT_ID`/`SECRET` in `.env`, then `sellbird gmail auth`. |
+| **Email verification** | A Reoon or ZeroBounce key. Without one, found addresses stay `guess` and are never sent. |
+| **Accounts, DNS, payments** | Yours to create. Nothing in this repository can do that, and no credential belongs in it. |
 
 ## What it replaces and what it does not
 
@@ -62,10 +88,16 @@ drives the CLI you are already paying for, so there is no per-token API bill), a
 a mailbox to send from. Run it **outside** this repository.
 
 ```bash
+# 0. The brain. Sellbird has no model of its own: it drives a CLI you sign in
+#    to. Pick one, and do this before anything else.
+#    Claude Pro/Max:  https://code.claude.com/docs/en/setup   then: claude login
+#    ChatGPT/Codex:   npm install -g @openai/codex            then: codex login
+
 # 1. Keep the outreach engine out of the public checkout.
 git clone https://github.com/ethanplusai/sellbird.git ~/sellbird
 cd ~/sellbird
-python3 -m venv .venv && source .venv/bin/activate && pip install -e .
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e .                # NOT `pip install sellbird` (0.0.1 is a squatter)
 cp .env.example .env            # fill the Gmail OAuth lines only
 
 # 2. Settings from this repository (never edit the tracked sellbird.yaml).
@@ -80,13 +112,18 @@ cp /path/to/portfolio/operations/sellbird/dm_email_rules.md skills/
 sellbird gmail auth
 sellbird warmup                 # SPF, DKIM, DMARC, age, blocklists, warmup state
 
-# 5. See what it would do before it does it.
+# 5. See what it would do before it does it. In this order — discovery records
+#    nothing until its signals are confirmed, and says so.
 sellbird signals --confirm free
 sellbird discover --estimate    # projected spend, exits. Free OSM source first.
 sellbird discover
 sellbird profile                # reads their sites, free, no model calls
 sellbird status
 ```
+
+`signals --confirm free` before `discover` is not optional: run discovery first
+and it exits non-zero with "no confirmed signals", having spent nothing. That is
+correct behaviour, not a fault.
 
 Use a **separate sending domain** (for example `dm-websites.co.uk`) warmed for
 2–4 weeks, not `dmwebservices.co.uk`. The config sets `start_sends: 3` and
@@ -96,6 +133,11 @@ you.
 
 Then: `sellbird run` (the loop), and approve in **Outbox**. Every email in the
 first weeks should be read in full, on a phone, before approval.
+
+If the CLI is not signed in, `sellbird run` logs `Sellbird is paused: Claude CLI
+not found on PATH ... Nothing was sent or changed` and re-checks every 30
+minutes. That is the safe failure — you will not get partial sends — but it also
+means nothing happens until you sign in.
 
 ## The bridge
 
@@ -201,9 +243,33 @@ through them:
 
 ## Verification done for these files
 
-`python3 scripts/test-sellbird-to-studio.py` passes: conversion, opt-out drop,
-unnamed-row drop, dedupe by domain, review flags all false, Studio key and stage
-compatibility, existing-export merge, empty/malformed input, BOM-prefixed CSV,
-and the in-repo write guard. The YAML config is a template with no credentials
-and no personal data; it has not been run against a live Sellbird instance, a
-live mailbox or a real prospect. No email was sent and no account was changed.
+Both tests pass:
+
+```bash
+python3 scripts/test-sellbird-to-studio.py    # conversion rules, no dependencies
+node scripts/test-sellbird-import.cjs         # CSV -> bridge -> Studio's real
+                                              # import handler -> rendered UI
+                                              # (needs: npm install --no-save jsdom)
+```
+
+The second one is the one that matters: it runs Studio's own `validate()` and
+import handler in a DOM, so it fails if either half of the seam breaks. Both
+were mutation-tested — allowing opted-out rows through, pre-ticking review
+checks, or importing Sellbird's wording as approved copy each makes it fail.
+
+Things found by running it rather than reading it, now handled:
+
+- **`website` in the CSV is `source_url`, not the homepage.** It is usually
+  `/contact`, sometimes a Google or Yell result page. The bridge keeps that page
+  as provenance, adds the homepage separately, and never treats a directory or
+  free-mailbox host as the company's domain.
+- **`sellbird warmup` reports false "no DKIM" on your domain.** DNS check on
+  2026-11-24: `s1-ionos` and `s2-ionos._domainkey.dmwebservices.co.uk` both hold
+  valid keys. Sellbird only probes common selectors, so `dkim_selector:
+  "s1-ionos"` is now set. Your DMARC is `p=none` (monitoring only) — fine, but
+  worth moving to `quarantine` once reports look clean.
+- **`pip install sellbird` installs a 0.0.1 package that is not this project.**
+  Install from the git checkout only.
+
+No email was sent, no mailbox was connected and no account or DNS record was
+changed. The install used synthetic `.test` domains throughout.

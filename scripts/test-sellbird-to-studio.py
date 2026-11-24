@@ -29,7 +29,7 @@ COLUMNS = ["email", "first_name", "last_name", "company_name", "title", "website
 
 ROWS = [
     {"email": "jo@acme-roofing.co.uk", "first_name": "Jo", "last_name": "Bloggs",
-     "company_name": "Acme Roofing Ltd", "title": "Owner", "website": "https://www.acme-roofing.co.uk/",
+     "company_name": "Acme Roofing Ltd", "title": "Owner", "website": "https://www.acme-roofing.co.uk/contact",
      "linkedin_url": "https://linkedin.com/in/example", "industry": "roofing contractor",
      "personalization": "Their site has no online quote form.", "email_status": "verified",
      "score": "78", "seniority": "owner", "source": "dataforseo", "status": "new",
@@ -88,7 +88,48 @@ assert acme["sentAt"] == "" and acme["followupAt"] == ""
 assert "unverified" in acme["notes"] and "no online quote form" in acme["notes"]
 assert "not permission to email" in acme["notes"]
 assert any(r["label"] == "LinkedIn" for r in acme["resources"])
-assert any(r["url"] == "https://www.acme-roofing.co.uk/" for r in acme["resources"])
+# Sellbird's website column is source_url (/contact), so the source page is kept
+# as provenance AND the homepage is added separately.
+labels = {r["label"]: r["url"] for r in acme["resources"]}
+assert labels["Page the contact was found on"] == "https://www.acme-roofing.co.uk/contact", labels
+assert labels["Company website"] == "https://acme-roofing.co.uk/", labels
+
+
+def row(**over):
+    base = {c: "" for c in COLUMNS}
+    base.update(over)
+    return base
+
+
+# A row with no source_url at all: the domain comes from the email address.
+records2, _ = bridge.convert([row(email="jo@silver-roofing.co.uk", company_name="Silver Roofing",
+                                email_status="verified", status="new")], "2026-11-24")
+assert records2[0]["domain"] == "silver-roofing.co.uk", records2[0]["domain"]
+assert records2[0]["resources"] == [
+    {"label": "Company website", "url": "https://silver-roofing.co.uk/"}], records2[0]["resources"]
+
+# A free mailbox says nothing about a company domain: no invented website.
+records3, _ = bridge.convert([row(email="jo@gmail.com", company_name="Sole Trader Jo",
+                                 website="https://gmail.com/inbox", status="new")], "2026-11-24")
+assert records3[0]["domain"] == "", records3[0]["domain"]
+# Nor is a free-mailbox page worth linking to at all.
+assert records3[0]["resources"] == [], records3[0]["resources"]
+
+# A search-engine or directory source_url never becomes the domain or a link.
+records5, _ = bridge.convert([row(email="jo@silver-roofing.co.uk", company_name="Silver Roofing",
+                                 website="https://www.google.com/search?q=silver", status="new")], "2026-11-24")
+assert records5[0]["domain"] == "silver-roofing.co.uk", records5[0]["domain"]
+assert records5[0]["resources"] == [
+    {"label": "Company website", "url": "https://silver-roofing.co.uk/"}], records5[0]["resources"]
+records6, _ = bridge.convert([row(email="a@b.co.uk", company_name="B Co",
+                                 website="https://www.yell.com/biz/b-co", status="new")], "2026-11-24")
+assert records6[0]["domain"] == "b.co.uk", records6[0]["domain"]
+assert all("yell.com" not in r["url"] for r in records6[0]["resources"]), records6[0]["resources"]
+
+# A source_url on the homepage stays a single "Company website" entry.
+records4, _ = bridge.convert([row(email="a@b.co.uk", company_name="B Co",
+                                 website="https://b.co.uk/", status="new")], "2026-11-24")
+assert records4[0]["resources"] == [{"label": "Company website", "url": "https://b.co.uk/"}], records4[0]["resources"]
 
 pat = next(r for r in records if r["name"].startswith("Pat Lee"))
 assert pat["id"] == "sb-pat-lee-plastering", pat["id"]
@@ -159,7 +200,8 @@ with tempfile.TemporaryDirectory() as tmp:
     assert not inside.exists()
 
 print("PASS: conversion, opt-out drop, no-name drop, dedupe, review flags, Studio key/stage "
-      "compatibility, existing merge, empty/malformed input, BOM handling, in-repo write guard")
+      "compatibility, existing merge, empty/malformed input, BOM handling, in-repo write guard, "
+      "source_url vs homepage, email-domain fallback, free-mailbox guard")
 assert bridge.inside_repo(root / "operations" / "x.json", root)
 assert not bridge.inside_repo(Path(tempfile.gettempdir()) / "x.json", root)
 print("PASS: public-repository write guard distinguishes checkout from temporary paths")

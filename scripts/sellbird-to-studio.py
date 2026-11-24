@@ -55,6 +55,21 @@ DROPPED_STATUSES = {"opted_out"}
 
 SLUG_RE = re.compile(r"[^a-z0-9]+")
 
+# Pages that host a contact but are never the company's own domain.
+NOT_A_COMPANY_HOST = {
+    "google.com", "www.google.com", "bing.com", "duckduckgo.com",
+    "facebook.com", "instagram.com", "linkedin.com", "x.com", "twitter.com",
+    "yell.com", "checkatrade.com", "trustpilot.com", "companieshouse.gov.uk",
+    "find-and-update.company-information.service.gov.uk",
+}
+
+# A prospect on one of these has no company domain we can infer.
+FREE_MAILBOXES = {
+    "gmail.com", "googlemail.com", "yahoo.co.uk", "yahoo.com", "hotmail.co.uk",
+    "hotmail.com", "outlook.com", "live.co.uk", "live.com", "aol.com",
+    "icloud.com", "me.com", "btinternet.com", "sky.com", "msn.com",
+}
+
 
 def slug(value: str, fallback: str) -> str:
     """Filesystem- and ID-safe key, so re-importing the same company merges."""
@@ -63,7 +78,12 @@ def slug(value: str, fallback: str) -> str:
 
 
 def hostname(website: str) -> str:
-    """'https://www.acme.co.uk/about' -> 'acme.co.uk'; '' when unusable."""
+    """'https://www.acme.co.uk/about' -> 'acme.co.uk'; '' when unusable.
+
+    Sellbird's `website` column is really ``source_url``: the page where it
+    found the contact (often /contact or /about), not the homepage. The host is
+    still the company's domain, which is what Studio keys a record on.
+    """
     raw = (website or "").strip()
     if not raw:
         return ""
@@ -74,6 +94,18 @@ def hostname(website: str) -> str:
     except ValueError:
         return ""
     return host[4:] if host.startswith("www.") else host
+
+
+def domain_from_email(email: str) -> str:
+    """Fallback for a row whose source_url is missing or a search-engine page."""
+    addr = (email or "").strip().lower().rsplit("@", 1)
+    if len(addr) != 2 or "." not in addr[1]:
+        return ""
+    domain = addr[1]
+    # Free mailboxes say nothing about the company's own domain.
+    if domain in FREE_MAILBOXES:
+        return ""
+    return domain
 
 
 def website_url(website: str, host: str) -> str:
@@ -141,8 +173,13 @@ def convert(rows: list[dict], imported: str | None = None) -> tuple[list[dict], 
             counts["dropped_no_name"] += 1
             continue
 
-        host = hostname(row.get("website", ""))
         email = (row.get("email") or "").strip()[:200]
+        # source_url is where the contact was found and can sit on a search
+        # engine, a directory or a free mailbox; none of those is this
+        # company's domain, so fall back to the email's domain instead.
+        host = hostname(row.get("website", ""))
+        if not host or host in FREE_MAILBOXES or host in NOT_A_COMPANY_HOST:
+            host = domain_from_email(email)
         # Domain first (stable across a change of contact), email as a fallback
         # so a company with no site still gets a stable ID.
         key = host or email or slug(name, "company")
@@ -178,8 +215,26 @@ def convert(rows: list[dict], imported: str | None = None) -> tuple[list[dict], 
             "resources": [],
             "activity": [f"Imported from Sellbird export · {imported}"],
         }
-        if (url := website_url(row.get("website", ""), host)):
-            record["resources"].append({"label": "Company website", "url": url[:1500]})
+        # Sellbird exports source_url, not the homepage. Keep the exact page it
+        # found as provenance, and add the homepage separately when the two
+        # differ, so nobody pastes /contact into an email as "your site".
+        source_page = (row.get("website") or "").strip()
+        homepage = f"https://{host}/" if host else ""
+        page_host = hostname(source_page)
+        # Never link to a free mailbox, and drop the source page when the email
+        # domain had to replace it: that URL is not this company's site.
+        if (page_host in FREE_MAILBOXES or page_host in NOT_A_COMPANY_HOST):
+            source_page = ""
+        if (url := website_url(source_page, host)):
+            on_homepage = hostname(url) == host and urlsplit(url).path in ("", "/")
+            record["resources"].append({
+                "label": "Company website" if on_homepage else "Page the contact was found on",
+                "url": url[:1500],
+            })
+            if not on_homepage and homepage:
+                record["resources"].append({"label": "Company website", "url": homepage})
+        elif homepage:
+            record["resources"].append({"label": "Company website", "url": homepage})
         if (linkedin := (row.get("linkedin_url") or "").strip()):
             if linkedin.lower().startswith(("http://", "https://")):
                 record["resources"].append({"label": "LinkedIn", "url": linkedin[:1500]})
