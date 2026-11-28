@@ -1,0 +1,29 @@
+# Business and implementation handover
+
+## Current change
+This branch adds an email-first enquiry route and clarifies websites, individually scoped business web apps and optional care. It does not change package prices, Stripe destinations, analytics providers, DNS, mail accounts or existing client sites. It does not implement a Studio/Ops merger.
+
+- [Business plan](business-plan.md): bounded offer and first-sales approach.
+- [Delivery process](delivery-process.md): enquiry through handover, verification and release gates.
+- [Studio/Ops transition](studio-ops-transition.md): safe integration boundary.
+- `../reports/`: historical repository assessments, not live monitoring or proof of current security. Subsequent evidence can supersede them.
+
+## Source of truth
+| Subject | Canonical destination |
+| --- | --- |
+| Code, tests, deployment/configuration instructions | GitHub |
+| Decisions, task priority, deferred ideas, agent handover | Authorised Notion hub |
+| Private customer/project records and mail history | Studio's authorised storage, not public source |
+| Runtime monitoring | Ops until migrated and verified |
+| Actual payments | Payment/accounting records; never infer from care enrolment |
+
+Notion's Work Queue and this repository are updated per work session. They are not automatically bidirectionally synced. Use `AGENTS.md` for the closeout protocol.
+
+## Outstanding release gates
+- Authorised end-to-end enquiry-delivery test; a FormSubmit GET or a thank-you page is not delivery evidence.
+- Review package scope against actual Stripe configuration before promoting payment links. This change leaves existing links untouched; they are not independently verified.
+- Existing public backup/configuration concerns in other repositories remain unresolved. Their visibility was rechecked as public during this work; no credentials or raw data are copied here. Account-level containment requires explicit approval and the relevant repository work context.
+- Studio/Ops integration and analytics/provider changes are not implemented; don't claim they are.
+
+## Next agent action
+Review/test this branch and PR. After authorised merge and deployment, verify the new public enquiry route without sending test messages until approved. Then deliver the bounded Studio/Ops integration slice and privacy containment in the correct repository contexts. Keep commercial activity moving using approved examples; do not wait for all internal tools to be perfect.
