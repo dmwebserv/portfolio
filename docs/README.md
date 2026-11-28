@@ -17,7 +17,7 @@ This branch adds an email-first enquiry route and clarifies websites, individual
 | Runtime monitoring | Ops until migrated and verified |
 | Actual payments | Payment/accounting records; never infer from care enrolment |
 
-Notion's Work Queue and this repository are updated per work session. They are not automatically bidirectionally synced. Use `AGENTS.md` for the closeout protocol.
+[Automatic progress and delegated releases](automatic-progress.md) defines the new simpler process. Routine testing/merging is agent-owned. A scheduled GitHub → Notion status reconciler is implemented; activation and live verification remain pending a dedicated secret. Private task decisions still require agent writeback; this is not two-way task mirroring.
 
 ## Outstanding release gates
 - Authorised end-to-end enquiry-delivery test; a FormSubmit GET or a thank-you page is not delivery evidence.
@@ -26,4 +26,4 @@ Notion's Work Queue and this repository are updated per work session. They are n
 - Studio/Ops integration and analytics/provider changes are not implemented; don't claim they are.
 
 ## Next agent action
-Review/test this branch and PR. After authorised merge and deployment, verify the new public enquiry route without sending test messages until approved. Then deliver the bounded Studio/Ops integration slice and privacy containment in the correct repository contexts. Keep commercial activity moving using approved examples; do not wait for all internal tools to be perfect.
+PR17 is confirmed merged; GitHub Pages reports built, but independent live-site verification remains outstanding. Routine future testing/merges are agent-owned. Activate and verify the background status connection using the linked runbook; verify the public enquiry route without sending messages until approved. Then deliver the bounded Studio/Ops integration slice and privacy containment in the correct repository contexts. Keep commercial activity moving using approved examples; do not wait for all internal tools to be perfect.
