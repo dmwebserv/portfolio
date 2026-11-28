@@ -10,14 +10,14 @@ Closeout: **Changed / Verified / Live or not / Owner action (only if needed)**. 
 
 This covers **portfolio only**, including GitHub changes outside an Arena session. It is not organisation-wide or two-way task mirroring. Private decisions stay canonical in Notion; agents read them before work. Cross-repository coverage and task-specific mappings need an explicit allowlist and evidence rules, not a guess that “merged” means “business complete”.
 
-**Activation is pending until the dedicated token is installed and a real run succeeds.** Arena's Notion OAuth connection is not a credential GitHub Actions can reuse. Current GitHub authentication returned HTTP 403 for repository secret access; the agent cannot inspect/configure secrets with this connection. No token is requested in chat.
+**Activation verified:** the owner installed the dedicated token and granted page access. Run [46195030733](https://github.com/dmwebserv/portfolio/actions/runs/46195030733) successfully wrote and read back the status block. The hourly schedule is configured; a scheduled-event run has not yet been verified. Arena's Notion OAuth connection is not a credential GitHub Actions can reuse. Current GitHub authentication returned HTTP 403 for repository secret access; the agent cannot inspect/configure secrets with this connection. No token is requested in chat.
 
 ## One-time owner connection (no paid service)
 1. In Notion Settings → Connections → develop/manage integrations, create an internal integration named `DM GitHub Progress` in Danny's Space. Grant read and update content; no insert-content/user/email capabilities are needed. Store its token in your password manager, never a repository/chat.
 2. In the Agent Guide page's Connections menu, add that integration. Scope access to that page, not the whole workspace. The target paragraph ID is `426af069-d4bf-81c5-ba45-ff0344c5bea4`.
 3. At https://github.com/dmwebserv/portfolio/settings/secrets/actions create repository secret `NOTION_SYNC_TOKEN` with that token. No paid hosting, API model key or GitHub PAT is needed. GitHub supplies a read-only job token.
 4. After the workflow is merged into main, open https://github.com/dmwebserv/portfolio/actions/workflows/notion-progress.yml → Run workflow → main. Confirm success and inspect the Guide: `AUTOMATIC GITHUB STATUS` must show a fresh check timestamp, main commit and PR states matching GitHub.
-5. Verify another scheduled run updates the timestamp without anyone opening Arena. Until then report “installed, activation pending”, not “automatic sync working”.
+5. Verify another scheduled run updates the timestamp without anyone opening Arena. The first successful manual-dispatch run is verified above; scheduled-event evidence must still be checked separately.
 
 Owner: Danny owns the integration and GitHub secret; agents maintain the code/tests. GitHub-hosted Actions uses the account's included allowance; do not enable paid usage or new services. Hourly runs can be delayed/skipped by GitHub and inactive public-repository schedules can be disabled. This is eventual reconciliation, not instant guaranteed delivery.
 
