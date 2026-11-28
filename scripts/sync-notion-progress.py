@@ -97,5 +97,5 @@ if __name__ == '__main__':
         sys.exit(1)
     except Exception as exc:
         # Do not log remote response bodies, tokens or private page content.
-        print(str(exc) if isinstance(exc, ValueError) else 'SYNC PENDING: request failed; retry workflow.', file=sys.stderr)
+        print('::error::' + (str(exc) if isinstance(exc, ValueError) else 'SYNC PENDING: request failed; retry workflow.'), file=sys.stderr)
         sys.exit(1)
