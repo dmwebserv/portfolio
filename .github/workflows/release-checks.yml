@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: '22'
       - name: Install isolated DOM test dependency
-        run: npm install --prefix "$RUNNER_TEMP/dm-checks" --no-audit --no-fund --ignore-scripts jsdom@26.1.0 playwright@1.56.1
+        run: npm install --prefix "$RUNNER_TEMP/dm-checks" --no-audit --no-fund --ignore-scripts jsdom@26.1.0 playwright@1.56.1 @sparticuz/chromium@138.0.2
       - name: Enquiry regression (no submission)
         run: |
           export NODE_PATH="$RUNNER_TEMP/dm-checks/node_modules"
@@ -34,16 +34,5 @@ jobs:
           python3 scripts/test-studio-build.py
           python3 scripts/test-notion-progress.py
           git diff --check
-      - name: Install Chromium for offline owner-workflow browser tests
-        run: |
-          set +e
-          output=$("$RUNNER_TEMP/dm-checks/node_modules/.bin/playwright" install chromium 2>&1)
-          status=$?
-          printf '%s\n' "$output"
-          if [ "$status" -ne 0 ]; then
-            detail=$(printf '%s' "$output" | tail -c 1500 | tr '\n' ' ')
-            echo "::error::Chromium installation failed: $detail"
-          fi
-          exit "$status"
       - name: Browser acceptance with mocked owner data only
         run: NODE_PATH="$RUNNER_TEMP/dm-checks/node_modules" node scripts/test-studio-operating-browser.cjs
