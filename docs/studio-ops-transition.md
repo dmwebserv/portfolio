@@ -1,6 +1,6 @@
 # Studio + Ops: first integration boundary
 
-Status: design only; no live data or jobs moved.
+Status: Today/Business UI groundwork implemented (see studio-operating-workflow.md); Care data integration is still design only. No live Ops data or jobs moved.
 
 ## Outcome
 One Studio entry point for routine work; no duplicate customer entry. Today / Work / Care / Business is a proposed information architecture, not four new systems.

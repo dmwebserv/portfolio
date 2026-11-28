@@ -20,7 +20,12 @@ jobs:
       - name: Install isolated DOM test dependency
         run: npm install --prefix "$RUNNER_TEMP/dm-checks" --no-audit --no-fund --ignore-scripts jsdom@26.1.0
       - name: Enquiry regression (no submission)
-        run: NODE_PATH="$RUNNER_TEMP/dm-checks/node_modules" node scripts/test-business-enquiry.cjs
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/dm-checks/node_modules"
+          node scripts/test-business-enquiry.cjs
+          node scripts/test-studio-operations.cjs
+          node scripts/test-studio-records.cjs
+          node scripts/test-studio-workflow.cjs
       - name: Studio build and progress-sync contracts
         run: |
           python3 scripts/test-studio-build.py

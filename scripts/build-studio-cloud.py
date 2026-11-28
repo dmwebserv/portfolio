@@ -28,7 +28,7 @@ subprocess.run([sys.executable,str(root/'scripts/build-mail-images.py'),'--check
 out=root/'dist/studio'
 if out.exists(): shutil.rmtree(out)
 out.mkdir(parents=True)
-for name in ['index.html','style.css','app.js','login.html','login.js','ai.js','mail.js','mail-status.js','email-template.js','shell.js','workspace-ui.js','mailbox.js','app.webmanifest']:
+for name in ['index.html','style.css','app.js','login.html','login.js','ai.js','mail.js','mail-status.js','email-template.js','shell.js','workspace-ui.js','operations.js','mailbox.js','app.webmanifest']:
     shutil.copy2(root/'hub'/name,out/name)
 shutil.copytree(root/'hub/app-icons',out/'app-icons')
 shutil.copy2(root/'hub/cloud/adapter.js',out/'cloud.js')
@@ -44,6 +44,7 @@ for name in ['index.html','login.html']:
 # Generic playbook templates only; these are public boilerplate, not client records.
 for rel in ['README.md','templates/outreach.md','templates/agreement-and-invoices.md','templates/onboarding-and-handover.md','templates/care-plan.md','templates/contact-assessment.md']:
     dest=out/'operations/uk-export'/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(root/'operations/uk-export'/rel,dest)
+shutil.copytree(root/'operations/services',out/'operations/services')
 # Public, explicitly unofficial concept assets; private records remain in RLS-protected DB.
 shutil.copytree(root/'demos',out/'demos')
 # Public sales/legal pages live on the main domain, not inside Studio.
