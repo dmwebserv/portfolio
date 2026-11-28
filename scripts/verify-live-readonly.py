@@ -3,12 +3,18 @@ Run on GitHub-hosted runner (workspace outbound access may not reach deployed ho
 """
 import time
 import urllib.request
+import urllib.error
 
 
 def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'DM-ReadOnly-Release-Check'}), timeout=25) as r:
-        assert r.status == 200, 'HTTP status not 200'
-        return r.read(2000000).decode('utf-8')
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'DM-ReadOnly-Release-Check'}), timeout=25) as r:
+            assert r.status == 200, 'HTTP status not 200'
+            return r.read(2000000).decode('utf-8')
+    except urllib.error.HTTPError as error:
+        raise ValueError(f'{url}: HTTP {error.code}') from None
+    except (urllib.error.URLError, TimeoutError):
+        raise ValueError(f'{url}: connection unavailable') from None
 
 
 def check():
@@ -31,7 +37,8 @@ if __name__ == '__main__':
         try:
             check()
             break
-        except Exception:
+        except Exception as error:
+            print('::notice::GET-only release check: ' + str(error), flush=True)
             if attempt == 7:
                 raise SystemExit('Live smoke did not verify expected release. Check Pages deployment/custom host and rerun; no live writes were made.')
             print('Deployment not yet verified; retrying GET-only checks in 30 seconds.')
