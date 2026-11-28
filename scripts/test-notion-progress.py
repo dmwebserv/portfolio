@@ -25,6 +25,20 @@ class ProgressTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'GitHub pages: HTTP 404'):
             sync.request(url, 'secret')
 
+    @patch.object(sync, 'request')
+    def test_public_inventory_never_uses_token_or_private_data(self, request):
+        request.side_effect = lambda url, token: {'private': False, 'pushed_at': '2026-11-12T12:00:00Z', 'secret': 'NOT EXPORTED'}
+        text = sync.portfolio_inventory()
+        self.assertIn('dmwebserv/dm-ops', text)
+        self.assertNotIn('NOT EXPORTED', text)
+        self.assertTrue(all(call.args[1] == '' for call in request.call_args_list))
+
+    @patch.object(sync, 'request', side_effect=ValueError('private provider body'))
+    def test_inventory_failures_are_explicit_unknown(self, request):
+        text = sync.portfolio_inventory()
+        self.assertEqual(text.count('not checked'), len(sync.PUBLIC_REPOS))
+        self.assertNotIn('private provider body', text)
+
     def test_render_truth_and_bounds(self):
         prs = [{'number': i, 'state': 'closed', 'merged_at': 'yes' if i == 0 else None,
                 'html_url': f'https://github.com/dmwebserv/portfolio/pull/{i}'} for i in range(12)]

@@ -8,7 +8,7 @@
 - Business links to Notion and the general-service delivery pack. Existing supplier templates/tools remain below. No private Notion data or client documents are bundled.
 
 ## Boundaries
-This is a workflow simplification, NOT the Ops merger or a general quote engine. Project packages, outreach content and supplier preflight remain supplier-specific. Ops job schedules/outputs, customer Care data and monitoring reports have not moved. Payment status is not independently queried. No automated outreach/follow-up is introduced. Deleted prospects stay deleted.
+This is a workflow simplification, NOT the Ops merger or a general quote engine. Legacy supplier records keep their outreach/preflight. New Website/Web app/Care records use the separate general-service desk (service-workspace.md). Ops job schedules/outputs, customer Care data and monitoring reports have not moved. Payment status is not independently queried. No automated outreach/follow-up is introduced. Deleted prospects stay deleted.
 
 ## Use and verify
 Owner: Danny. No new account, credential, service or recurring cost. Existing Studio owner sign-in/storage configuration remains unchanged.

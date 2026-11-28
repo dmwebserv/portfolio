@@ -31,6 +31,7 @@ export async function onRequest({request,env}){
   if((body.approved!==true&&body.preflight!==true)||typeof body.project!=='string')return json({error:'Explicit approval required'},400);
   const workspaces=await get('studio_workspaces?select=owner_id,projects');const workspace=workspaces[0];const p=workspace?.projects?.find(x=>x.id===body.project);
   if(!p)return json({error:'Save the project first'},400);
+  if(p.service&&p.service!=='supplier')return json({error:'This sender is for reviewed supplier first contact only. Continue service enquiries in your email account.'},403);
   if(['Do not contact','Not interested'].includes(p.stage))return json({error:'Outreach blocked'},403);
   if(!['demo','facts','contact','eligibility','email'].every(k=>p.checks?.[k]))return json({error:'Save the final draft and complete all five review checks first.'},400);
   const text=p.outreachDraft||'';

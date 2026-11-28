@@ -15,5 +15,5 @@ w.localStorage.setItem('dm-studio-v1',JSON.stringify([{id:'p',name:'Sample',stag
 w.eval(fs.readFileSync('hub/app.js','utf8'));
 assert(w.document.querySelector('.operations-today'));w.document.querySelector('.operations-today [data-open="p"]').click();assert(w.document.querySelector('#detail').open);
 w.document.querySelector('[data-view="library"]').click();assert(w.document.querySelector('a[href*="operations/services/delivery-pack.md"]'));assert(w.document.querySelector('a[href*="app.notion.com"]'));
-assert(w.document.querySelector('#content').textContent.includes('no live Care feed'));
+assert(w.document.querySelector('#content').textContent.includes('read-only Care connection'));
 assert.equal(requests,0);w.close();console.log('PASS: priority triage, missing actions, terminal exclusions, escaping, immutable records, no restored seeds, app project open/business links, no network requests.');
