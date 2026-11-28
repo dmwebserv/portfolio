@@ -38,3 +38,5 @@ PR17 is confirmed merged; GitHub Pages reports built, but independent live-site 
 - `scripts/verify-live-readonly.py`: GET-only deployed shell/assets checks, not inbox/payment proof.
 
 - [Studio → Notion aggregate](studio-notion-summary.md): private manual operations metrics, no customer free text; runtime setup pending.
+
+- [Consolidated owner activation checklist](owner-activation-checklist.md): containment approval, account verification and runtime-secret gates; no routine PR homework.
