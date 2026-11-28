@@ -3,7 +3,7 @@
  const cfg=window.HUB_CONFIG;
  if(!cfg?.supabaseUrl||!cfg?.supabaseKey)return;
  const base=new URL(cfg.supabaseUrl).origin,key=cfg.supabaseKey,slot='studio-auth:'+base;
- let refreshing=null;
+ let refreshing=null,operationsChain=Promise.resolve();
  function read(){try{return JSON.parse(localStorage.getItem(slot)||'null');}catch{return null;}}
  function store(s){if(!s.expires_at&&s.expires_in)s.expires_at=Math.floor(Date.now()/1000)+s.expires_in;localStorage.setItem(slot,JSON.stringify(s));return s;}
  async function call(path,{method='GET',body,token,prefer}={}){
@@ -21,6 +21,9 @@
  async function authCall(path,options={}){const s=await session();return call(path,{...options,token:s.access_token});}
  window.StudioCloud={
   async api(path,body){const s=await session();const r=await fetch(path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+s.access_token,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});const data=await r.json();if(!r.ok)throw Error(data.error||'Studio service failed');return data;},
+  syncOperations(){
+   operationsChain=operationsChain.then(async()=>{try{const result=await this.api('/api/operations-sync',{});this.operationsStatus=result.message||'Studio aggregate status unknown';}catch{this.operationsStatus='Studio aggregate sync pending; workspace saving is separate.';}const el=document.getElementById('operations-sync-state');if(el)el.textContent=this.operationsStatus;});return operationsChain;
+  },
   async login(email,password){return store(await call('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}}));},
   async logout(){try{await authCall('/auth/v1/logout',{method:'POST'});}finally{localStorage.removeItem(slot);}},
   async load(){

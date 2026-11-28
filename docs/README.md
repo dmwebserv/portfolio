@@ -36,3 +36,5 @@ PR17 is confirmed merged; GitHub Pages reports built, but independent live-site 
 - [Care connection](care-connection.md): owner-only read-only endpoint/UI, disabled until authorised source configuration/containment. No Ops schedules moved.
 - `operations/services/first-sales.md`: permission-led channel/intro/reply drafts; nothing sent.
 - `scripts/verify-live-readonly.py`: GET-only deployed shell/assets checks, not inbox/payment proof.
+
+- [Studio → Notion aggregate](studio-notion-summary.md): private manual operations metrics, no customer free text; runtime setup pending.

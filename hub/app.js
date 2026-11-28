@@ -18,7 +18,7 @@ function save(){
  if(SERVER){
   if(!serverReady||syncBlocked){toast('Server saving paused. Export your edits and reload to reconnect.');return false;}
   const snapshot=JSON.parse(JSON.stringify(projects));setSync('Saving…');
-  saveChain=saveChain.then(async()=>{if(syncBlocked)return;let data;if(CLOUD){data=await window.StudioCloud.save(serverVersion,snapshot);}else{const r=await fetch('/api/workspace',{method:'PUT',headers:{'Content-Type':'application/json','X-Studio-Request':'1'},body:JSON.stringify({version:serverVersion,projects:snapshot})});data=await r.json();if(!r.ok)throw Error(data.error||'Save failed');}serverVersion=data.version;setSync('Saved to server');}).catch(err=>{syncBlocked=true;setSync('NOT SAVED · export edits before reload');toast(err.message+' Your edits remain on screen; export a backup.');});return true;
+  saveChain=saveChain.then(async()=>{if(syncBlocked)return;let data;if(CLOUD){data=await window.StudioCloud.save(serverVersion,snapshot);}else{const r=await fetch('/api/workspace',{method:'PUT',headers:{'Content-Type':'application/json','X-Studio-Request':'1'},body:JSON.stringify({version:serverVersion,projects:snapshot})});data=await r.json();if(!r.ok)throw Error(data.error||'Save failed');}serverVersion=data.version;setSync('Saved to server');if(CLOUD)window.StudioCloud.syncOperations?.();}).catch(err=>{syncBlocked=true;setSync('NOT SAVED · export edits before reload');toast(err.message+' Your edits remain on screen; export a backup.');});return true;
  }
  try{localStorage.setItem(KEY,JSON.stringify(projects));return true;}catch{toast('Browser storage unavailable. Export a backup before leaving.');return false;}
 }

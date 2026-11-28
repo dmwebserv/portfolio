@@ -1,0 +1,16 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const enc=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
+const src=fs.readFileSync('functions/api/operations-sync.js','utf8').replace('../../hub/cloud/ai-service.js',enc("export const owner=async(req)=>{if(req.headers.get('authorization')!=='Bearer owner'){let e=Error('Not owner');e.status=403;throw e;}return {url:'https://db.example',headers:{Authorization:'Bearer owner'}}};export const json=(x,s=200)=>new Response(JSON.stringify(x),{status:s});"));
+const{aggregate,onRequest}=await import(enc(src));
+const projects=[{id:'SECRET_ID',name:'SECRET_CUSTOMER',email:'SECRET_EMAIL',service:'website',next:'SECRET_NEXT',business:{source:'SECRET_SOURCE',cash:200,refunds:20,costs:10,hours:2,scopeAccepted:true,scope:'SECRET_SCOPE'}},{service:'webapp',business:{cash:'999',hours:-2}},{business:{cash:1000}}];
+const result=aggregate(projects,3,'DATE');assert(!result.includes('SECRET'));assert(result.includes('£170.00'));assert(result.includes('"supplier":1'));assert(result.includes('"scopeAccepted":1'));assert.throws(()=>aggregate({},1,'x'));
+let calls=[],block={type:'paragraph',paragraph:{rich_text:[{plain_text:'AUTOMATIC STUDIO SUMMARY — SETUP PENDING'}]}},saved;globalThis.fetch=async(url,opts={})=>{calls.push([url,opts]);if(url.startsWith('https://db.example'))return new Response(JSON.stringify([{version:3,projects}]));assert.equal(url,'https://api.notion.com/v1/blocks/426af069-d4bf-81db-81ea-e4238e905166');if(opts.method==='PATCH'){saved=JSON.parse(opts.body);block={type:'paragraph',...saved};}return new Response(JSON.stringify(block));};
+const req=(method='POST',auth='Bearer owner',origin='https://studio.test')=>new Request('https://studio.test/api/operations-sync',{method,headers:{Authorization:auth,Origin:origin}});
+const env={NOTION_OPERATIONS_ENABLED:'true',NOTION_SYNC_TOKEN:'PRIVATE_TOKEN'};
+assert.equal((await onRequest({request:req('POST','bad'),env})).status,403);assert.equal(calls.length,0);
+assert.equal((await onRequest({request:req('POST','Bearer owner','https://evil.test'),env})).status,403);assert.equal(calls.length,0);
+assert.equal((await(await onRequest({request:req(),env:{}})).json()).enabled,false);assert.equal(calls.length,0);
+assert.equal((await(await onRequest({request:req('GET'),env})).json()).synced,false);assert.equal(calls.length,0);
+const response=await onRequest({request:req(),env});assert.equal(response.status,200);assert.equal((await response.json()).synced,true);assert.equal(calls.length,4);assert(!JSON.stringify(saved).includes('SECRET'));assert(!JSON.stringify(saved).includes('PRIVATE_TOKEN'));
+block={type:'paragraph',paragraph:{rich_text:[{plain_text:'Human notes'}]}};saved=null;assert.equal((await onRequest({request:req(),env})).status,503);assert.equal(saved,null);
+console.log('PASS: owner/origin/disabled/config gates, saved-workspace-only aggregate, fixed machine-owned Notion block, verified readback, no private text/credentials, no human block overwrite. Mocked only.');
