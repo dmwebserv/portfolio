@@ -36,6 +36,14 @@ jobs:
           git diff --check
       - name: Install Chromium for offline owner-workflow browser tests
         run: |
-          "$RUNNER_TEMP/dm-checks/node_modules/.bin/playwright" install --with-deps chromium
+          set +e
+          output=$("$RUNNER_TEMP/dm-checks/node_modules/.bin/playwright" install chromium 2>&1)
+          status=$?
+          printf '%s\n' "$output"
+          if [ "$status" -ne 0 ]; then
+            detail=$(printf '%s' "$output" | tail -c 1500 | tr '\n' ' ')
+            echo "::error::Chromium installation failed: $detail"
+          fi
+          exit "$status"
       - name: Browser acceptance with mocked owner data only
         run: NODE_PATH="$RUNNER_TEMP/dm-checks/node_modules" node scripts/test-studio-operating-browser.cjs
