@@ -18,8 +18,19 @@ def request(url, token, method='GET', body=None, notion=False):
     req = urllib.request.Request(url, headers=headers, method=method,
                                  data=None if body is None else json.dumps(body).encode())
     # No automatic retries of writes; reconciliation safely replaces the same block.
-    with urllib.request.urlopen(req, timeout=25) as response:
-        return json.load(response)
+    try:
+        with urllib.request.urlopen(req, timeout=25) as response:
+            return json.load(response)
+    except urllib.error.HTTPError as exc:
+        # Identify the failing service/operation, never log bodies or headers.
+        if notion:
+            hint = ('Open the Agent Guide page → Connections and add DM GitHub Progress; '
+                    'confirm it can read/update that page and the target block still exists.')
+            operation = 'Notion status block ' + method
+        else:
+            operation = 'GitHub ' + url.split('/portfolio/', 1)[-1].split('?', 1)[0]
+            hint = 'Check workflow token permissions and resource availability.'
+        raise ValueError(f'SYNC PENDING: {operation}: HTTP {exc.code}. {hint}') from None
 
 
 def render(repo, head, prs, runs, pages, stamp):

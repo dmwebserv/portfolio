@@ -10,6 +10,21 @@ spec.loader.exec_module(sync)
 
 
 class ProgressTests(unittest.TestCase):
+    @patch('urllib.request.urlopen')
+    def test_safe_notion_diagnostic(self, urlopen):
+        import urllib.error
+        urlopen.side_effect = urllib.error.HTTPError('https://api.notion.com/v1/blocks/test', 404, 'missing', {}, None)
+        with self.assertRaisesRegex(ValueError, 'Notion status block GET: HTTP 404'):
+            sync.request('https://api.notion.com/v1/blocks/test', 'secret', notion=True)
+
+    @patch('urllib.request.urlopen')
+    def test_safe_github_diagnostic(self, urlopen):
+        import urllib.error
+        url = 'https://api.github.com/repos/dmwebserv/portfolio/pages'
+        urlopen.side_effect = urllib.error.HTTPError(url, 404, 'missing', {}, None)
+        with self.assertRaisesRegex(ValueError, 'GitHub pages: HTTP 404'):
+            sync.request(url, 'secret')
+
     def test_render_truth_and_bounds(self):
         prs = [{'number': i, 'state': 'closed', 'merged_at': 'yes' if i == 0 else None,
                 'html_url': f'https://github.com/dmwebserv/portfolio/pull/{i}'} for i in range(12)]
