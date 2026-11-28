@@ -22,8 +22,8 @@ def check():
     assert 'name="service"' in public and 'formsubmit.co/info@dmwebservices.co.uk' in public, 'Public offer/intake not found'
     thanks = get('https://dmwebservices.co.uk/thanks.html')
     assert 'not an order confirmation or proof of inbox delivery' in thanks, 'Confirmation wording not current'
-    # Project name comes from the GitHub Cloudflare Pages check. Verify rather than assume it resolves.
-    studio = 'https://dm-studio.pages.dev'
+    # Exact production hostname comes from the Cloudflare check preview suffix, not project display name.
+    studio = 'https://dm-studio-cqa.pages.dev'
     shell = get(studio + '/')
     assert 'studio-booting' in shell and 'services.js' in shell and 'care.js' in shell, 'Current Studio shell not deployed at expected project URL'
     assert 'Service delivery' in get(studio + '/services.js'), 'Service desk asset missing'
