@@ -30,3 +30,9 @@ PR17 is confirmed merged; GitHub Pages reports built, but independent live-site 
 
 ## Operational UI release
 [Studio operating workflow](studio-operating-workflow.md): prioritised Today queue, collapsed estimated pipeline, company-brain link and general-service delivery pack. Data/schema/mail/jobs are preserved; this is not a completed Ops merger. No new accounts or costs.
+
+## Service and Care implementation
+- [General-service workspace](service-workspace.md): website/web-app/care records, custom estimates, scope/acceptance evidence and manual cash/cost/time. Old supplier history retained; supplier sender rejects general-service records.
+- [Care connection](care-connection.md): owner-only read-only endpoint/UI, disabled until authorised source configuration/containment. No Ops schedules moved.
+- `operations/services/first-sales.md`: permission-led channel/intro/reply drafts; nothing sent.
+- `scripts/verify-live-readonly.py`: GET-only deployed shell/assets checks, not inbox/payment proof.

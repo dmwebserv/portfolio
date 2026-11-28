@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: '22'
       - name: Install isolated DOM test dependency
-        run: npm install --prefix "$RUNNER_TEMP/dm-checks" --no-audit --no-fund --ignore-scripts jsdom@26.1.0
+        run: npm install --prefix "$RUNNER_TEMP/dm-checks" --no-audit --no-fund --ignore-scripts jsdom@26.1.0 playwright@1.56.1
       - name: Enquiry regression (no submission)
         run: |
           export NODE_PATH="$RUNNER_TEMP/dm-checks/node_modules"
@@ -26,8 +26,16 @@ jobs:
           node scripts/test-studio-operations.cjs
           node scripts/test-studio-records.cjs
           node scripts/test-studio-workflow.cjs
+          node scripts/test-studio-services.cjs
+          node scripts/test-studio-care.mjs
+          node scripts/test-service-send-guard.mjs
       - name: Studio build and progress-sync contracts
         run: |
           python3 scripts/test-studio-build.py
           python3 scripts/test-notion-progress.py
           git diff --check
+      - name: Install Chromium for offline owner-workflow browser tests
+        run: |
+          "$RUNNER_TEMP/dm-checks/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Browser acceptance with mocked owner data only
+        run: NODE_PATH="$RUNNER_TEMP/dm-checks/node_modules" node scripts/test-studio-operating-browser.cjs

@@ -1,0 +1,21 @@
+name: Read-only live release smoke
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: live-readonly
+  cancel-in-progress: true
+jobs:
+  smoke:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify public release markers without submissions or sign-in
+        run: python3 scripts/verify-live-readonly.py
