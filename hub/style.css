@@ -110,3 +110,17 @@ body:has(dialog[open]) .orb{visibility:hidden}
 .mail-at-glance,.mail-summary .mail-at-glance,.mail-record summary .mail-at-glance{display:block;font-size:15px;font-weight:400;line-height:1.6;color:#465e53;margin:4px 0 8px;white-space:normal}
 @media(forced-colors:active){.mail-chip{border:1px solid CanvasText}}
 .bounce-report{border:1px solid #d1b08b;padding:16px;border-radius:10px;background:#fff8ed;margin-top:20px}.bounce-report textarea{width:100%;min-height:110px}.bounce-report>summary{font-weight:600}
+
+/* Action-first operations: retain the existing glass surface and native layout. */
+.operations-today>p,.operations-summary>p{margin:0 24px 18px;line-height:1.7}
+.operations-summary>details{margin:0 24px 22px}
+.operations-today>.notice{margin:0 24px 18px}
+.operations-today .task>div{flex:0 0 150px}
+.operations-today .task .company{min-width:0;flex:1}
+.operations-today .task strong,.operations-today .task small{white-space:normal;overflow-wrap:anywhere}
+.operations-business{padding:24px}
+.operations-business .panel-head{padding:0 0 16px}
+.operations-business p{line-height:1.7}
+.operations-business details,.operations-summary details,.assistant details{margin-top:16px}
+.operations-business summary,.operations-summary summary,.assistant summary{cursor:pointer;line-height:1.6}
+@media(max-width:600px){.operations-today .task{flex-direction:column;gap:8px}.operations-today .task>div{flex:auto}.operations-today .panel-head{flex-wrap:wrap}.operations-business{padding:20px}}
