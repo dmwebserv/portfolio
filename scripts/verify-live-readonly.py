@@ -19,7 +19,7 @@ def get(url):
 
 def check():
     public = get('https://dmwebservices.co.uk/')
-    assert 'name="service"' in public and 'formsubmit.co/info@dmwebservices.co.uk' in public, 'Public offer/intake not found'
+    assert 'name="service"' in public and 'formsubmit.co/danny@dmwebservices.co.uk' in public, 'Public offer/intake not found'
     thanks = get('https://dmwebservices.co.uk/thanks.html')
     assert 'not an order confirmation or proof of inbox delivery' in thanks, 'Confirmation wording not current'
     # Exact production hostname comes from the Cloudflare check preview suffix, not project display name.
