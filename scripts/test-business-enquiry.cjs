@@ -21,4 +21,24 @@ assert(t.body.textContent.includes('not an order confirmation or proof of inbox 
 assert(t.querySelector('a[href="mailto:danny@dmwebservices.co.uk"]'));
 assert(!form.outerHTML.includes('info@dmwebservices.co.uk'));
 for(const el of d.querySelectorAll('script[type="application/ld+json"]')){const data=JSON.parse(el.textContent);if(data.email)assert.equal(data.email,'danny@dmwebservices.co.uk');}
+// Every public page must route contact, cancellation and data-rights email to the monitored address.
+// info@ was superseded in PR24 (homepage/intake only) and lingered on legal pages and uk-export; regression guard.
+const publicPages=['index.html','thanks.html','terms.html','privacy-policy.html','refunds.html','order-received.html','uk-export.html','uk-export-terms.html','404.html'];
+const addressPattern=/[a-z0-9._%+-]+@dmwebservices\.co\.uk/gi;
+for(const file of publicPages){
+  assert(fs.existsSync(file),`missing public page: ${file}`);
+  const html=fs.readFileSync(file,'utf8');
+  assert(!html.includes('info@dmwebservices.co.uk'),`stale info@ address in ${file}`);
+  for(const address of html.match(addressPattern)||[])assert.equal(address.toLowerCase(),'danny@dmwebservices.co.uk',`unexpected contact address in ${file}: ${address}`);
+}
+// Cancellation and data-rights routes must be actionable mailto links, not plain text.
+for(const file of ['refunds.html','privacy-policy.html','terms.html']){
+  const doc=new JSDOM(fs.readFileSync(file,'utf8')).window.document;
+  assert(doc.querySelector('a[href="mailto:danny@dmwebservices.co.uk"]'),`no actionable contact link in ${file}`);
+}
+// The legacy UK export enquiry form must post to the monitored address.
+const ukExport=new JSDOM(fs.readFileSync('uk-export.html','utf8')).window.document;
+for(const f of ukExport.querySelectorAll('form[action]')){
+  if(f.getAttribute('action').includes('formsubmit.co'))assert.equal(f.getAttribute('action'),'https://formsubmit.co/danny@dmwebservices.co.uk');
+}
 console.log('PASS: email-first labelled intake, optional qualification, provider/fallback preserved, bounded offers, no delivery guarantees. No requests sent.');
