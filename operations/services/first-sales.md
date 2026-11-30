@@ -8,7 +8,7 @@ I'm Danny, working independently as DM Web Services. I build straightforward web
 
 The process is by email, with a written scope and price before work starts. A website can be handed over without an ongoing subscription; care is optional and agreed separately.
 
-If you have a site that needs replacing, or a repetitive process you'd like to simplify, send the current link/process and what you want to improve to info@dmwebservices.co.uk. I'll let you know whether it's a fit. Website: https://dmwebservices.co.uk/
+If you have a site that needs replacing, or a repetitive process you'd like to simplify, send the current link/process and what you want to improve to danny@dmwebservices.co.uk. I'll let you know whether it's a fit. Website: https://dmwebservices.co.uk/
 
 Before posting: check channel rules, visible business identity/contact details, current intake availability and your evening capacity. Add approved examples only. No promises of leads/rankings or invented availability dates.
 
