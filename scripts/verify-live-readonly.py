@@ -22,6 +22,15 @@ def check():
     assert 'name="service"' in public and 'formsubmit.co/danny@dmwebservices.co.uk' in public, 'Public offer/intake not found'
     thanks = get('https://dmwebservices.co.uk/thanks.html')
     assert 'not an order confirmation or proof of inbox delivery' in thanks, 'Confirmation wording not current'
+    # Contact routes customers rely on when cancelling or exercising data rights must publish the
+    # monitored inbox. PR24 missed these pages; the offline test guards source, this guards production.
+    for path in ('refunds.html', 'privacy-policy.html', 'terms.html'):
+        page = get('https://dmwebservices.co.uk/' + path)
+        assert 'mailto:danny@dmwebservices.co.uk' in page, f'Monitored contact route missing on {path}'
+        assert 'info@dmwebservices.co.uk' not in page, f'Stale contact address published on {path}'
+    uk_export = get('https://dmwebservices.co.uk/uk-export.html')
+    assert 'formsubmit.co/danny@dmwebservices.co.uk' in uk_export, 'Legacy UK export form not pointed at monitored inbox'
+    assert 'info@dmwebservices.co.uk' not in uk_export, 'Stale contact address published on uk-export.html'
     # Exact production hostname comes from the Cloudflare check preview suffix, not project display name.
     studio = 'https://dm-studio-cqa.pages.dev'
     shell = get(studio + '/')
@@ -29,7 +38,7 @@ def check():
     assert 'Service delivery' in get(studio + '/services.js'), 'Service desk asset missing'
     assert 'DM Web Services' in get(studio + '/operations/services/delivery-pack.md'), 'Delivery pack missing'
     assert '<form' in get(studio + '/login/'), 'Login page missing'
-    print('PASS: public intake/confirmation and Studio shell/assets/login respond with expected release markers. GET only. No owner login, RLS, inbox or payment verification implied.')
+    print('PASS: public intake, confirmation, legal/contact routes and Studio shell/assets/login respond with expected release markers. GET only. No owner login, RLS, inbox or payment verification implied.')
 
 
 if __name__ == '__main__':
