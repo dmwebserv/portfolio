@@ -36,4 +36,7 @@ jobs:
           python3 scripts/test-notion-progress.py
           git diff --check
       - name: Browser acceptance with mocked owner data only
-        run: NODE_PATH="$RUNNER_TEMP/dm-checks/node_modules" node scripts/test-studio-operating-browser.cjs
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/dm-checks/node_modules"
+          node scripts/test-studio-operating-browser.cjs
+          node scripts/test-public-site.cjs
