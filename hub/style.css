@@ -124,3 +124,11 @@ body:has(dialog[open]) .orb{visibility:hidden}
 .operations-business details,.operations-summary details,.assistant details{margin-top:16px}
 .operations-business summary,.operations-summary summary,.assistant summary{cursor:pointer;line-height:1.6}
 @media(max-width:600px){.operations-today .task{flex-direction:column;gap:8px}.operations-today .task>div{flex:auto}.operations-today .panel-head{flex-wrap:wrap}.operations-business{padding:20px}}
+
+/* Reply desk */
+.reply-tabs{flex-wrap:wrap}
+.reply-tab.active{background:var(--ink,#1f2a24);color:#fff;border-color:var(--ink,#1f2a24)}
+.reply-explain{margin:.2rem 0 1rem;opacity:.75}
+.reply-hint{font-weight:400;opacity:.7;font-size:.85em}
+.reply-desk textarea{width:100%;font:inherit}
+.reply-desk label{display:block;margin:.8rem 0}

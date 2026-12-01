@@ -28,7 +28,7 @@ subprocess.run([sys.executable,str(root/'scripts/build-mail-images.py'),'--check
 out=root/'dist/studio'
 if out.exists(): shutil.rmtree(out)
 out.mkdir(parents=True)
-for name in ['index.html','style.css','app.js','login.html','login.js','ai.js','mail.js','mail-status.js','email-template.js','shell.js','workspace-ui.js','operations.js','services.js','care.js','mailbox.js','app.webmanifest']:
+for name in ['index.html','style.css','app.js','login.html','login.js','ai.js','mail.js','mail-status.js','email-template.js','shell.js','workspace-ui.js','operations.js','services.js','care.js','mailbox.js','replies.js','app.webmanifest']:
     shutil.copy2(root/'hub'/name,out/name)
 shutil.copytree(root/'hub/app-icons',out/'app-icons')
 shutil.copy2(root/'hub/cloud/adapter.js',out/'cloud.js')
