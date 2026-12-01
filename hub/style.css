@@ -125,19 +125,61 @@ body:has(dialog[open]) .orb{visibility:hidden}
 .operations-business summary,.operations-summary summary,.assistant summary{cursor:pointer;line-height:1.6}
 @media(max-width:600px){.operations-today .task{flex-direction:column;gap:8px}.operations-today .task>div{flex:auto}.operations-today .panel-head{flex-wrap:wrap}.operations-business{padding:20px}}
 
-/* Reply desk */
-.reply-tabs{flex-wrap:wrap}
-.reply-tab.active{background:var(--ink,#1f2a24);color:#fff;border-color:var(--ink,#1f2a24)}
-.reply-explain{margin:.2rem 0 1rem;opacity:.75}
-.reply-hint{font-weight:400;opacity:.7;font-size:.85em}
-.reply-desk textarea{width:100%;font:inherit}
-.reply-desk label{display:block;margin:.8rem 0}
+/* Reply desk: numbered steps, roomy fields, matches Business/service-desk rhythm. */
+.reply-desk{padding:26px 26px 24px}
+.reply-head{display:block;margin:0 0 24px}
+.reply-head p{margin:0;font-size:14.5px;line-height:1.6;max-width:62ch;color:#61786c}
+
+.reply-step{display:flex;gap:14px;align-items:flex-start;margin:0 0 22px}
+.reply-step-n{flex:0 0 26px;width:26px;height:26px;margin-top:1px;border-radius:50%;display:grid;place-items:center;background:#e2ece2;border:1px solid #c4d7c7;color:#3d6752;font-size:12.5px;font-weight:600}
+.reply-step-body{flex:1;min-width:0}
+
+.reply-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.reply-tab{background:#ffffff9e;border:1px solid #c8d8cb;border-radius:10px;padding:10px 16px;font-size:14px;color:#4f6a5c;transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease}
+.reply-tab:hover{background:#fff;color:#2c5344}
+.reply-tab.active{background:#336855;border-color:#2a5546;color:#fff;font-weight:550}
+.reply-tab:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.reply-explain{margin:11px 0 0;font-size:13.5px;color:#6a8075}
+
+.reply-step label{display:block;font-size:14px;margin:0 0 7px;color:#3f5a4d;font-weight:500}
+.reply-hint{display:block;margin-top:2px;font-weight:400;color:#849a8e;font-size:12.5px}
+.reply-desk textarea{display:block;width:100%;border:1px solid #afc2b480;background:#ffffff8f;border-radius:11px;padding:13px 15px;font:inherit;font-size:14.5px;line-height:1.6;color:var(--ink);resize:vertical;min-height:112px}
+.reply-desk textarea::placeholder{color:#93a79b}
+.reply-desk textarea:focus{outline:2px solid #7fa892;outline-offset:1px;border-color:#8fb4a0;background:#fff;box-shadow:0 0 0 4px #8fb4a016}
+#reply-output{min-height:250px;max-height:340px;background:#f9fbf8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.62;color:#3e5349}
+
+.reply-actions{display:flex;gap:9px;flex-wrap:wrap}
+.reply-actions button{min-height:42px;padding:11px 18px;font-size:14px}
+.reply-desk button.secondary{background:#ffffffa8;border:1px solid #c8d8cb;border-radius:10px;color:#456052}
+.reply-desk button.secondary:hover{background:#fff;color:#2c5344}
+.reply-clear{background:transparent;border:1px solid transparent;color:#8b9e93;border-radius:10px;padding:11px 14px;font-size:14px}
+.reply-clear:hover{color:#a85f5f;background:#ffffff73}
+
+.reply-warn{margin:26px 0 0;padding:15px 18px;line-height:1.6}
+.reply-warn p{margin:0 0 9px;font-size:13.5px}
+.reply-warn p:last-child{margin-bottom:0}
+.reply-warn strong{color:#3d5a4c}
+
+@media(max-width:720px){
+  .reply-desk{padding:19px 17px 20px}
+  .reply-step{gap:10px}
+  .reply-tab{flex:1 1 auto;text-align:center;padding:10px 10px}
+  .reply-actions button{flex:1 1 100%}
+  .reply-clear{flex:1 1 100% !important}
+}
+@media(prefers-reduced-transparency:reduce){.reply-desk textarea{background:#fff}}
 
 /* Phone nav: eight items must wrap rather than force the page wider than the screen. */
 @media (max-width:720px){
   nav{flex-wrap:wrap;row-gap:4px}
-  nav button{flex:1 1 auto;min-width:0;padding:9px 4px}
-  nav button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  nav button{flex:1 1 30%;min-width:0;padding:9px 3px;gap:3px}
+  nav button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px}
 }
-.reply-desk .tools button{max-width:100%}
-.reply-desk textarea,.reply-desk input{max-width:100%;min-width:0}
+
+/* Sidebar: an eighth nav item made the column taller than the viewport at some heights.
+   Let the rail scroll internally rather than clipping the account block. */
+.sidebar{overflow-y:auto;overscroll-behavior:contain}
+.sidebar nav{margin-top:26px}
+@media(min-height:900px){.sidebar nav{margin-top:36px}}
+.sidebar-bottom{padding-top:14px}
+.sidebar::-webkit-scrollbar{width:6px}

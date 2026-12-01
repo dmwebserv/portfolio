@@ -140,22 +140,46 @@ Then one line starting "NOTES:" with anything I should check.`
     ).join('');
 
     return `<section class="panel reply-desk">
-      <h2>Reply desk</h2>
-      <p>Paste an enquiry, choose what you are writing, and copy the result into a new chat. Everything stays on this device — nothing is sent, stored or uploaded.</p>
-      <div class="tools reply-tabs" role="group" aria-label="What are you writing?">${tabs}</div>
-      <p class="reply-explain" id="reply-explain">${esc(EXPLAIN.first)}</p>
-      <label>Their email <span class="reply-hint">(optional — paste it and the prompt comes with it attached)</span>
-        <textarea id="reply-input" rows="7" maxlength="20000" placeholder="Paste the customer's email here, exactly as it arrived. Leave blank if you only want the prompt."></textarea>
-      </label>
-      <div class="tools">
-        <button class="primary" type="button" id="reply-copy-full">Copy prompt + their email</button>
-        <button class="secondary" type="button" id="reply-copy-prompt">Copy prompt only</button>
-        <button class="secondary" type="button" id="reply-clear">Clear</button>
+      <div class="reply-head">
+        <p>Paste what arrived, choose what you are writing, then copy one message into a chat.</p>
       </div>
-      <label>Preview <span class="reply-hint">(this is exactly what gets copied)</span>
-        <textarea id="reply-output" class="draft" rows="12" readonly aria-label="Prompt preview"></textarea>
-      </label>
-      <div class="notice">
+
+      <div class="reply-step">
+        <span class="reply-step-n">1</span>
+        <div class="reply-step-body">
+          <div class="reply-tabs" role="group" aria-label="What are you writing?">${tabs}</div>
+          <p class="reply-explain" id="reply-explain">${esc(EXPLAIN.first)}</p>
+        </div>
+      </div>
+
+      <div class="reply-step">
+        <span class="reply-step-n">2</span>
+        <div class="reply-step-body">
+          <label for="reply-input">Their email <span class="reply-hint">optional — paste it and the prompt travels with it</span></label>
+          <textarea id="reply-input" rows="5" maxlength="20000" placeholder="Paste the customer's email exactly as it arrived. Leave blank if you only want the prompt on its own."></textarea>
+        </div>
+      </div>
+
+      <div class="reply-step">
+        <span class="reply-step-n">3</span>
+        <div class="reply-step-body">
+          <div class="tools reply-actions">
+            <button class="primary" type="button" id="reply-copy-full">Copy prompt + their email</button>
+            <button class="secondary" type="button" id="reply-copy-prompt">Copy prompt only</button>
+            <button class="reply-clear" type="button" id="reply-clear">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="reply-step reply-step-output">
+        <span class="reply-step-n">4</span>
+        <div class="reply-step-body">
+          <label for="reply-output">Preview <span class="reply-hint">exactly what gets copied</span></label>
+          <textarea id="reply-output" readonly aria-label="Prompt preview"></textarea>
+        </div>
+      </div>
+
+      <div class="notice reply-warn">
         <p><strong>Read it before you send it.</strong> The draft comes back from the chat, not from here. You are the one signing the email.</p>
         <p>Do not paste a customer's email anywhere you would not want it stored. No passwords, card details or other people's personal data.</p>
       </div>
