@@ -132,3 +132,12 @@ body:has(dialog[open]) .orb{visibility:hidden}
 .reply-hint{font-weight:400;opacity:.7;font-size:.85em}
 .reply-desk textarea{width:100%;font:inherit}
 .reply-desk label{display:block;margin:.8rem 0}
+
+/* Phone nav: eight items must wrap rather than force the page wider than the screen. */
+@media (max-width:720px){
+  nav{flex-wrap:wrap;row-gap:4px}
+  nav button{flex:1 1 auto;min-width:0;padding:9px 4px}
+  nav button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+.reply-desk .tools button{max-width:100%}
+.reply-desk textarea,.reply-desk input{max-width:100%;min-width:0}
