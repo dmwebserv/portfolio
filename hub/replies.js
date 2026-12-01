@@ -179,6 +179,10 @@ Then one line starting "NOTES:" with anything I should check.`
         </div>
       </div>
 
+      <div class="reply-more">
+        <p><strong>Running ads?</strong> The first Google test — keywords, headlines, descriptions, negative keywords and settings — is written out in <code>operations/ads/google-ads-first-test.md</code>.</p>
+      </div>
+
       <div class="notice reply-warn">
         <p><strong>Read it before you send it.</strong> The draft comes back from the chat, not from here. You are the one signing the email.</p>
         <p>Do not paste a customer's email anywhere you would not want it stored. No passwords, card details or other people's personal data.</p>

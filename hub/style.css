@@ -183,3 +183,6 @@ body:has(dialog[open]) .orb{visibility:hidden}
 @media(min-height:900px){.sidebar nav{margin-top:36px}}
 .sidebar-bottom{padding-top:14px}
 .sidebar::-webkit-scrollbar{width:6px}
+.reply-more{margin:22px 0 0;padding:14px 18px;background:#f0f5ee;border:1px solid #d7e3d4;border-radius:12px}
+.reply-more p{margin:0;font-size:13.5px;line-height:1.6;color:#4f6758}
+.reply-more code{background:#e4ede1;border-radius:4px;padding:1px 5px;font-size:12.5px}
