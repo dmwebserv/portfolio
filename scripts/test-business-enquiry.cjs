@@ -15,6 +15,24 @@ assert.equal(d.querySelectorAll('#packages a[href="#connect"][data-service-inter
 assert.equal(d.querySelectorAll('#packages a[href^="https://buy.stripe.com/"]').length,0);
 assert.equal(d.querySelectorAll('#apps .app-story').length,2);
 assert(d.querySelector('#apps').textContent.includes('Personal projects'));
+// Proof section: real, labelled work with no invented results.
+const proof=d.querySelector('#proof');assert(proof,'proof section missing');
+assert.equal(proof.querySelectorAll('.proof-card').length,3,'expected three proof cards');
+for(const card of proof.querySelectorAll('.proof-card')){
+  assert(card.querySelector('h3'),'proof card missing heading');
+  assert(card.querySelector('img'),'proof card missing screenshot');
+  assert(fs.existsSync(card.querySelector('img').getAttribute('src')),'proof image not found on disk');
+  assert(card.querySelector('.proof-problem')&&card.querySelector('.proof-did'),'proof card missing problem/what-I-did');
+  assert(card.querySelector('a[href^="https://"]'),'proof card missing live link');
+}
+const proofText=proof.textContent;
+assert(/complimentary family project/i.test(proofText),'family work must stay labelled');
+assert(/historical/i.test(proofText),'historical work must stay labelled');
+assert(/none of these were paid commissions/i.test(proofText),'must not imply paid clients');
+assert(!/\d+%\s*(more|increase|uplift|growth)/i.test(proofText),'must not claim results figures');
+assert(d.querySelector('.hero-relief'),'hero relief paragraph missing');
+assert(d.querySelector('.hero-relief').textContent.includes("don't have to"),'relief copy missing');
+assert.equal(d.querySelectorAll('a[href="#proof"]').length,2,'proof should be in desktop and mobile nav');
 for(const image of d.querySelectorAll('#apps img'))assert(fs.existsSync(image.getAttribute('src')));
 const t=new JSDOM(fs.readFileSync('thanks.html','utf8')).window.document;
 assert(t.body.textContent.includes('not an order confirmation or proof of inbox delivery'));
