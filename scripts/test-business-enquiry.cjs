@@ -16,23 +16,31 @@ assert.equal(d.querySelectorAll('#packages a[href^="https://buy.stripe.com/"]').
 assert.equal(d.querySelectorAll('#apps .app-story').length,2);
 assert(d.querySelector('#apps').textContent.includes('Personal projects'));
 // Proof section: real, labelled work with no invented results.
-const proof=d.querySelector('#proof');assert(proof,'proof section missing');
-assert.equal(proof.querySelectorAll('.proof-card').length,3,'expected three proof cards');
-for(const card of proof.querySelectorAll('.proof-card')){
-  assert(card.querySelector('h3'),'proof card missing heading');
-  assert(card.querySelector('img'),'proof card missing screenshot');
-  assert(fs.existsSync(card.querySelector('img').getAttribute('src')),'proof image not found on disk');
-  assert(card.querySelector('.proof-problem')&&card.querySelector('.proof-did'),'proof card missing problem/what-I-did');
-  assert(card.querySelector('a[href^="https://"]'),'proof card missing live link');
+// Exactly one work/proof section. A second section repeating the same three
+// projects was merged in error and removed; guard against it coming back.
+const workSections=[...d.querySelectorAll('section')].filter(s=>/three sites, built and handed over/i.test(s.textContent));
+assert.equal(workSections.length,1,'the three projects must appear once, not in a duplicated proof section');
+assert(!d.querySelector('#proof'),'the duplicate #proof section must not return');
+const proof=d.querySelector('#work');assert(proof,'work section missing');
+assert.equal(proof.querySelectorAll('.work-case').length,3,'expected three work cases');
+const shownProjects=new Set([...proof.querySelectorAll('h3')].map(h=>h.textContent.trim()));
+for(const card of proof.querySelectorAll('.work-case')){
+  assert(card.querySelector('h3'),'work case missing heading');
+  assert(card.querySelector('img'),'work case missing screenshot');
+  assert(fs.existsSync(card.querySelector('img').getAttribute('src')),'work image not found on disk');
+  // LWP and KCM are live and must link out; HWJ is historical and links to its screenshot instead.
+  assert(card.querySelector('a[href]'),'work case missing a link');
 }
 const proofText=proof.textContent;
 assert(/complimentary family project/i.test(proofText),'family work must stay labelled');
 assert(/historical/i.test(proofText),'historical work must stay labelled');
-assert(/none of these were paid commissions/i.test(proofText),'must not imply paid clients');
+assert.equal(proof.querySelectorAll('.work-case a[href^="https://"]').length,2,'the two live projects must link to their live sites');
+assert(/none (of these )?were paid commissions/i.test(proofText),'must not imply paid clients');
 assert(!/\d+%\s*(more|increase|uplift|growth)/i.test(proofText),'must not claim results figures');
 assert(d.querySelector('.hero-relief'),'hero relief paragraph missing');
 assert(d.querySelector('.hero-relief').textContent.includes("don't have to"),'relief copy missing');
-assert.equal(d.querySelectorAll('a[href="#proof"]').length,2,'proof should be in desktop and mobile nav');
+assert.equal(d.querySelectorAll('a[href="#proof"]').length,0,'no nav link may point at the removed proof section');
+assert.equal(d.querySelectorAll('a[href="#work"]').length,2,'work should be in desktop and mobile nav');
 // Self-hosted type must be present and referenced; no page may fall back to the old Inter stack.
 for(const file of ['assets/fonts.css','assets/fonts/archivo-latin-wght-normal.woff2','assets/fonts/source-sans-3-latin-wght-normal.woff2','assets/fonts/source-sans-3-latin-wght-italic.woff2'])assert(fs.existsSync(file),`missing font asset: ${file}`);
 assert(d.querySelector('link[href="assets/fonts.css"]'),'homepage must load the self-hosted font stylesheet');
@@ -68,6 +76,13 @@ for(const file of publicPages){
 for(const file of ['refunds.html','privacy-policy.html','terms.html']){
   const doc=new JSDOM(fs.readFileSync(file,'utf8')).window.document;
   assert(doc.querySelector('a[href="mailto:danny@dmwebservices.co.uk"]'),`no actionable contact link in ${file}`);
+}
+// The UK export page is still linked and demoed; it must carry the same type and shape rules.
+{
+  const exportHtml=fs.readFileSync('uk-export.html','utf8');
+  assert(exportHtml.includes('assets/fonts.css'),'uk-export must load the self-hosted fonts');
+  assert(!exportHtml.includes('border-radius: 999px'),'uk-export still uses pill radii');
+  assert(!exportHtml.includes('\u2014'),'uk-export still contains an em dash');
 }
 // The legacy UK export enquiry form must post to the monitored address.
 const ukExport=new JSDOM(fs.readFileSync('uk-export.html','utf8')).window.document;

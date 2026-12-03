@@ -43,31 +43,19 @@ section[id]{scroll-margin-top:100px}
 /* ------------------------------------------------------------------
    Proof band — answers "who has this worked for" above the case studies.
    ------------------------------------------------------------------ */
-.proof-band{padding:clamp(56px,8vw,96px) 0;scroll-margin-top:96px;background:linear-gradient(180deg,#f4f8f3,#eef4ee);border-top:1px solid #d9e4d8;border-bottom:1px solid #d9e4d8}
-.proof-band .section-head{margin-bottom:clamp(28px,4vw,44px)}
-.section-lede{max-width:60ch;margin:12px 0 0;font-size:1.02rem;line-height:1.65;color:#54695d}
-.proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,28px)}
-.proof-card{display:flex;flex-direction:column;background:#fff;border:1px solid #dbe6da;border-radius:18px;padding:0 0 22px;overflow:hidden;box-shadow:0 1px 2px #294d3910,0 12px 30px #294d390a;transition:transform .25s ease,box-shadow .25s ease}
-.proof-card:hover{transform:translateY(-3px);box-shadow:0 2px 4px #294d3914,0 18px 40px #294d3912}
-.proof-shot{aspect-ratio:16/10;overflow:hidden;background:#e7eee6;border-bottom:1px solid #e3ebe2}
-.proof-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-.proof-card .case-tag{display:inline-block;margin:16px 22px 0;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#5d7a68;font-weight:600}
-.proof-card h3{margin:8px 22px 0;font-size:1.16rem;letter-spacing:-.02em;color:#22362c}
-.proof-problem,.proof-did{margin:12px 22px 0;font-size:.94rem;line-height:1.6;color:#4e6357}
-.proof-problem strong,.proof-did strong{color:#2c4437}
-.proof-card>a{margin:16px 22px 0;font-size:.9rem;font-weight:600;color:#336855;text-decoration:none;word-break:break-word}
-.proof-card>a:hover{text-decoration:underline}
-.proof-foot{margin-top:clamp(26px,3vw,38px);padding-top:22px;border-top:1px solid #d9e4d8;display:flex;gap:clamp(16px,3vw,40px);justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
-.proof-foot p{margin:0;font-size:.92rem;line-height:1.65;color:#556b5f;max-width:58ch}
-.proof-cta{font-size:.95rem !important;color:#2c4437 !important}
-.proof-cta a{color:#336855;font-weight:600;text-decoration:none;white-space:nowrap}
-.proof-cta a:hover{text-decoration:underline}
-@media(max-width:900px){.proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.proof-grid{grid-template-columns:1fr}.proof-foot{flex-direction:column;gap:14px}}
-@media(prefers-reduced-motion:reduce){.proof-card{transition:none}.proof-card:hover{transform:none}}
+.work-intro{max-width:64ch;margin-top:14px;color:#4f6457;line-height:1.65}
+.work-foot{margin-top:clamp(26px,3vw,38px);padding-top:22px;border-top:1px solid #d9e4d8;display:flex;gap:clamp(16px,3vw,40px);justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.work-foot p{margin:0;font-size:.92rem;line-height:1.65;color:#556b5f;max-width:58ch}
+.work-cta{font-size:.95rem !important;color:#2c4437 !important}
+.work-cta a{color:#336855;font-weight:600;text-decoration:none;white-space:nowrap}
+.work-cta a:hover{text-decoration:underline}
+@media(max-width:640px){.work-foot{flex-direction:column;gap:14px}}
 .hero-relief{margin-top:14px;font-size:1rem;line-height:1.65;color:#4f6457;max-width:62ch}
 .hero-relief strong{color:#22362c}
 
 /* Anchor targets must clear the sticky site header. */
-#proof,#work,#apps,#packages,#services,#process,#connect{scroll-margin-top:92px}
-@media(max-width:640px){#proof,#work,#apps,#packages,#services,#process,#connect{scroll-margin-top:76px}}
+#work,#apps,#packages,#services,#process,#connect{scroll-margin-top:92px}
+@media(max-width:640px){#work,#apps,#packages,#services,#process,#connect{scroll-margin-top:76px}}
+/* The MOBILE chip is absolutely positioned. Its containing block must be the
+   phone mock, not the page, or it lands over whatever happens to be on screen. */
+.case-mobile{position:relative}

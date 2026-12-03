@@ -155,7 +155,7 @@ internship
 ## Before you press Go Live
 
 1. **Billing is set up and the £2.50/day cap is visibly in place.**
-2. **The homepage has the proof section** — it does now, merged today.
+2. **The homepage shows the work** — the Work section carries the three projects, with the honest labels and the "none were paid commissions" line.
 3. **You have checked the site on your own phone** and the enquiry form works.
 4. **You accept the honest expectation:** £75 over 14 days buys roughly 40–70 clicks and possibly **zero** enquiries. That is a normal first result, not a failure. The purpose of the first fortnight is to find out whether strangers click at all, and which ad group does it.
 
