@@ -29,6 +29,7 @@
   <link rel="icon" type="image/png" href="images/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
 
+  <link rel="stylesheet" href="assets/fonts.css" />
   <link rel="stylesheet" href="site.css" />
   <style>
     :root {
@@ -42,9 +43,9 @@
       --accent: #b7ff73;
       --accent-dark: #6fbf32;
       --shadow: 0 24px 70px rgba(16, 21, 19, 0.08);
-      --radius-sm: 10px;
-      --radius-md: 18px;
-      --radius-lg: 28px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
       --max: 1400px;
     }
 
@@ -52,7 +53,7 @@
 
     html {
       scroll-behavior: smooth;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
       background: var(--paper);
       color: var(--ink);
       line-height: 1.6;
@@ -77,7 +78,7 @@
       background: var(--accent);
       color: var(--ink);
       padding: 10px 14px;
-      border-radius: 999px;
+      border-radius: var(--radius-sm);
       font-weight: 800;
     }
 
@@ -108,7 +109,7 @@
       box-shadow: 0 0 0 6px rgba(111, 191, 50, 0.13);
     }
 
-    h1, h2, h3 { letter-spacing: -0.055em; line-height: 1.03; }
+    h1, h2, h3 { font-family: "Archivo", "Source Sans 3", system-ui, sans-serif; letter-spacing: -0.045em; line-height: 1.06; }
 
     p { color: var(--ink-soft); }
 
@@ -175,7 +176,7 @@
       gap: 9px;
       min-height: 46px;
       padding: 12px 18px;
-      border-radius: 999px;
+      border-radius: var(--radius-sm);
       text-decoration: none;
       font-weight: 850;
       border: 1px solid transparent;
@@ -184,7 +185,7 @@
       font-family: inherit;
     }
 
-    .btn:hover { transform: translateY(-2px); }
+    .btn:hover { filter: brightness(1.08); }
 
     .legal-links { display: flex; flex-wrap: wrap; gap: 8px; }
     .mobile-menu { display: none; }
@@ -238,7 +239,7 @@
       padding: 8px 12px;
       border: 1px solid var(--line);
       background: rgba(255,255,255,.58);
-      border-radius: 999px;
+      border-radius: var(--radius-sm);
     }
 
     .hero-card {
@@ -302,12 +303,12 @@
       background: linear-gradient(135deg, #fff, #edf4e7);
     }
 
-    .mock-kicker { width: 112px; height: 9px; background: #9aa393; border-radius: 999px; margin-bottom: 14px; }
-    .mock-title { width: 82%; height: 18px; background: #17201a; border-radius: 999px; margin-bottom: 9px; }
+    .mock-kicker { width: 112px; height: 9px; background: #9aa393; border-radius: 4px; margin-bottom: 14px; }
+    .mock-title { width: 82%; height: 18px; background: #17201a; border-radius: 4px; margin-bottom: 9px; }
     .mock-title.short { width: 64%; }
-    .mock-text { width: 88%; height: 8px; background: #cbd2c7; border-radius: 999px; margin-top: 18px; }
+    .mock-text { width: 88%; height: 8px; background: #cbd2c7; border-radius: 4px; margin-top: 18px; }
     .mock-text.small { width: 70%; margin-top: 8px; }
-    .mock-button { width: 136px; height: 34px; border-radius: 999px; background: var(--accent); margin-top: 22px; }
+    .mock-button { width: 136px; height: 34px; border-radius: 5px; background: var(--accent); margin-top: 22px; }
 
     .mock-grid {
       display: grid;
@@ -328,7 +329,7 @@
       content: "";
       display: block;
       height: 8px;
-      border-radius: 999px;
+      border-radius: 2px;
       background: #aeb8a8;
       margin-bottom: 9px;
     }
@@ -490,7 +491,7 @@
       letter-spacing: .06em;
       text-transform: uppercase;
       padding: 6px 12px;
-      border-radius: 999px;
+      border-radius: var(--radius-sm);
     }
 
     .price-eyebrow {
@@ -575,7 +576,7 @@
       border: 1px solid var(--line);
       color: var(--ink-soft);
       padding: 7px 11px;
-      border-radius: 999px;
+      border-radius: var(--radius-sm);
       font-size: .8rem;
       font-weight: 850;
     }
@@ -650,7 +651,7 @@
       letter-spacing: .05em;
       text-transform: uppercase;
       padding: 3px 9px;
-      border-radius: 999px;
+      border-radius: var(--radius-sm);
       white-space: nowrap;
     }
 
@@ -811,7 +812,7 @@
   gap: 9px;
   min-height: 46px;
   padding: 12px 18px;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   text-decoration: none;
   font-weight: 850;
   border: 1px solid transparent;
@@ -856,7 +857,7 @@
         align-items: center;
         min-height: 42px;
         padding: 10px 16px;
-        border-radius: 999px;
+        border-radius: var(--radius-sm);
         background: var(--ink);
         color: var(--paper);
         font-weight: 850;
@@ -971,9 +972,9 @@
         <div>
           <span class="eyebrow">Websites &amp; practical web apps</span>
           <h1>A clearer website. A simpler way to work.</h1>
-          <p class="lead">I build mobile-friendly websites and practical browser-based tools for small businesses. Show your work, organise enquiries or simplify a repetitive task—with the scope agreed before the build.</p>
+          <p class="lead">I build mobile-friendly websites and practical browser-based tools for small businesses. Show your work, organise enquiries or simplify a repetitive task. The scope is agreed before the build starts.</p>
 
-          <p class="hero-relief">You could do this yourself — plenty of people start to, then lose an evening to a domain, a plugin, or a contact form that quietly stops sending. <strong>I build it so you don't have to.</strong> Scope agreed in writing first, handover at the end, nothing left for you to babysit.</p>
+          <p class="hero-relief">You could do this yourself. Plenty of people start to, then lose an evening to a domain, a plugin, or a contact form that quietly stops sending. <strong>I build it so you don't have to.</strong> Scope agreed in writing first, handover at the end, nothing left for you to babysit.</p>
 
           <div class="hero-actions">
             <a href="#packages" class="btn btn-primary">Explore website pricing</a>
@@ -1069,7 +1070,7 @@
           <article class="card">
             <span class="card-number">05 / Measurement setup</span>
             <h3>Understand your website</h3>
-            <p>Search Console, appropriate analytics and eligible Google Business Profile setup can be scoped into your project. Clear measurements—not promises of rankings, enquiries or sales.</p>
+            <p>Search Console, appropriate analytics and eligible Google Business Profile setup can be scoped into your project. Clear measurements, not promises of rankings, enquiries or sales.</p>
           </article>
           <article class="card">
             <span class="card-number">06 / Optional care</span>
@@ -1085,8 +1086,8 @@
         <div class="apps-heading" data-reveal>
           <span class="eyebrow">Beyond the website / Built by Danny</span>
           <h2 id="apps-heading">Not every problem<br>needs another spreadsheet.</h2>
-          <p class="lead">Sometimes you need a tool that works the way you do. These are two personal apps I designed and built to make everyday tracking simpler—from the first screen to the details you use every day.</p>
-          <p class="app-disclosure">Personal projects, not paid client case studies. Screens show an earlier version of each app; recorded figures are examples, not promised results. These are browser-based apps, not app-store products.</p>
+          <p class="lead">Two tracking apps I designed and built. Each does the job a £9 to £20 a month app does, except you own it and nothing is billed every month.</p>
+          <p class="app-disclosure">Personal projects, not paid client case studies. Screens show an earlier version of each app; recorded figures are examples, not promised results. These are browser-based apps, not app-store products. Running costs, if any, are a domain and hosting, roughly £15 to £25 a year, and they are yours to hold.</p>
         </div>
         <article class="app-story" data-reveal>
           <div class="app-story-copy">
@@ -1098,7 +1099,8 @@
               <li><strong>Record the work.</strong><span>Log weights and reps as you train, rather than reconstructing them afterwards.</span></li>
               <li><strong>Look back and progress.</strong><span>Review lift history and personal bests to inform the next session.</span></li>
             </ol>
-            <p class="app-transfer"><strong>The business equivalent?</strong> A job checklist, inspection log or repeatable process—clear steps, quick inputs and a useful history.</p>
+            <p class="app-transfer"><strong>The business equivalent?</strong> A job checklist, inspection log or repeatable process: clear steps, quick inputs and a useful history.</p>
+            <p class="app-sub-note">Workout and food-logging apps in the App Store commonly sit between £8 and £20 a month. Across a year that is roughly £100 to £240, paid again every year, and none of it belongs to you.</p>
           </div>
           <figure class="app-device session-device"><div class="device-caption">SESSION <span>Workout view</span></div><img src="images/session-showcase.webp" width="520" height="970" loading="lazy" alt="Session workout screen showing the day’s plan, exercise list and weight logging; secondary profile information removed."/><figcaption>Actual personal-project interface · earlier build</figcaption></figure>
         </article>
@@ -1112,10 +1114,27 @@
               <li><strong>See the bigger picture.</strong><span>View calories and macronutrients against the goals you’ve entered.</span></li>
               <li><strong>Review previous days.</strong><span>Use the calendar and history to revisit what you logged.</span></li>
             </ol>
-            <p class="app-transfer"><strong>The business equivalent?</strong> An enquiry tracker, stock log or focused dashboard—turning individual entries into information you can act on.</p>
+            <p class="app-transfer"><strong>The business equivalent?</strong> An enquiry tracker, stock log or focused dashboard. It turns individual entries into information you can act on.</p>
+            <p class="app-sub-note">Stock, rota and booking tools are usually £15 to £40 a month per site. That is £180 to £480 a year, and the price climbs when the product gets a new tier.</p>
           </div>
           <figure class="app-device nutrition-device"><div class="device-caption">NUTRILOG <span>Daily overview</span></div><img src="images/nutrilog-showcase.webp" width="520" height="1007" loading="lazy" alt="NutriLog daily dashboard with a calorie goal ring, macronutrient totals and saved food library."/><figcaption>Actual personal-project interface · earlier build</figcaption></figure>
         </article>
+        <div class="app-savings" data-reveal>
+          <div>
+            <span class="savings-label">A subscription app</span>
+            <span class="savings-figures">£100 to £480+ a year</span>
+            <p>Paid monthly or yearly for as long as you use it. Price changes and feature moves follow the vendor's timetable, not yours.</p>
+          </div>
+          <div>
+            <span class="savings-label">A tool built for you</span>
+            <span class="savings-figures">One build, then hosting</span>
+            <p>You pay for the work once. After that the running cost is hosting and a domain, the same as any website, and the tool stays as built.</p>
+          </div>
+          <div class="savings-headline">
+            <p><strong>What you keep:</strong> the source, the data and the login. No compulsory subscription, no seat count, no upgrade prompt in the middle of a job. Changes later are a separate agreed piece of work, not a price rise you did not ask for.</p>
+          </div>
+        </div>
+        <p class="equivalent-strip">Website packages follow the same logic: one agreed build instead of a monthly site-builder plan.</p>
         <div class="apps-invitation" data-reveal><div><span class="eyebrow">Your process, your tool</span><h3>What do you keep doing the long way?</h3><p>Tell me how you handle it now and what would make it easier. We’ll define one useful workflow, the access and data it needs, and a realistic scope before quoting. No compulsory subscription; any hosting, integrations and support costs are agreed upfront.</p></div><a href="#connect" class="btn btn-accent" data-service-interest="webapp">Discuss a web app ↗</a></div>
       </div>
     </section>
@@ -1127,7 +1146,7 @@
             <span class="eyebrow">Packages</span>
             <h2 id="packages-heading">Website packages, with a clear scope.</h2>
           </div>
-          <p>Starting points for your website—not a checkout before we’ve discussed the work. Your written quote confirms the price and scope. Need a web app? <a href="#connect">Let's talk instead.</a></p>
+          <p>Starting points for your website, not a checkout before we've discussed the work. Your written quote confirms the price and scope. Need a web app? <a href="#connect">Let's talk instead.</a></p>
         </div>
 
         <div class="pricing-grid">
@@ -1191,7 +1210,7 @@
             <div class="proof-shot"><img src="images/lwp-preview.jpg" alt="LWP Painting &amp; Decorating website shown on a desktop screen" width="640" height="400" loading="lazy" decoding="async"></div>
             <span class="case-tag">Live · complimentary family project</span>
             <h3>LWP Painting &amp; Decorating</h3>
-            <p class="proof-problem"><strong>Problem:</strong> their old site undersold bigger jobs — exteriors, site work, full properties.</p>
+            <p class="proof-problem"><strong>Problem:</strong> their old site undersold bigger jobs: exteriors, site work, full properties.</p>
             <p class="proof-did"><strong>What I did:</strong> rebrand matching their own imagery, reordered services around larger projects, before-and-after work, client reviews, working enquiry form.</p>
             <a href="https://lwppaintingdecorating.co.uk/" target="_blank" rel="noopener">lwppaintingdecorating.co.uk ↗</a>
           </article>
@@ -1217,7 +1236,7 @@
 
         <div class="proof-foot">
           <p><strong>What these are not.</strong> None of these were paid commissions and none are offered as case studies in sales growth. They show the standard of build: mobile-first, a working enquiry route, and a handover you can operate yourself.</p>
-          <p class="proof-cta">Your first paid project would be the first one I can point at as a client. <a href="#connect">Tell me what you need →</a></p>
+          <p class="proof-cta">If the standard of build is what you are judging, the next step is a short email about your business. <a href="#connect">Tell me what you need →</a></p>
         </div>
       </div>
     </section>

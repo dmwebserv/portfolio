@@ -17,13 +17,25 @@ section[id]{scroll-margin-top:100px}
 .app-steps li{counter-increment:step;padding-left:48px;position:relative}
 .app-steps li:before{content:'0' counter(step);position:absolute;left:0;top:0;color:#c3ef9b;font-size:.8rem;border:1px solid #ffffff35;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
 .app-steps strong,.app-steps span{display:block}.app-steps span{color:#bbcec1;font-size:.94rem;margin-top:4px}
-.app-transfer{padding:22px;border-left:2px solid #c3ef9b;background:#ffffff06;border-radius:0 12px 12px 0;font-size:.93rem}.app-transfer strong{color:#f3f5eb}
+.app-transfer{padding:22px;border-left:2px solid #c3ef9b;background:#ffffff06;border-radius:0 8px 8px 0;font-size:.93rem}.app-transfer strong{color:#f3f5eb}
 .app-device{width:min(100%,330px);justify-self:center;background:#0c1110;padding:12px;border:1px solid #ffffff30;border-radius:30px;box-shadow:0 28px 65px #0005;transform:rotate(2deg)}
 .nutrition-device{transform:rotate(-2deg)}
 .app-device img{width:100%;height:auto;border-radius:12px;background:#101419}
 .device-caption{font-size:.68rem;letter-spacing:.13em;display:flex;justify-content:space-between;gap:12px;padding:10px 5px 16px;color:#d9e6db}.device-caption span{color:#b7c8bd;letter-spacing:0}
 .app-device figcaption{font-size:.66rem;text-align:center;padding:13px 3px 3px;color:#b7c8bd}
-.apps-invitation{display:flex;align-items:center;justify-content:space-between;gap:40px;padding-top:65px}.apps-invitation>div{max-width:750px}.apps-invitation h3{font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.2;letter-spacing:-.04em;margin:15px 0}.apps-invitation p{color:#c7d6cc}.apps-invitation .btn{flex-shrink:0}
+.app-savings{display:grid;box-sizing:border-box;grid-template-columns:repeat(2,1fr);gap:1px;background:#ffffff1f;border:1px solid #ffffff1f;border-radius:10px;overflow:hidden;margin:34px 0 0}
+.app-savings>div{background:#152822;padding:24px 26px}
+.app-savings .savings-label{display:block;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:#c3ef9b;margin-bottom:10px}
+.app-savings p{margin:0;color:#c7d6cc;font-size:.95rem}
+.app-savings strong{color:#f3f5eb;font-weight:750}
+.app-savings .savings-headline{grid-column:1/-1;background:#0f1f19;border-top:1px solid #ffffff1f}
+.app-savings .savings-headline p{color:#e6efe7;font-size:1.02rem;max-width:820px}
+.app-savings .savings-figures{font-size:1.6rem;line-height:1.15;letter-spacing:-.02em;color:#f3f5eb;font-weight:750;margin-bottom:6px;display:block}
+.app-sub-note{font-size:.86rem;line-height:1.5;color:#9fb3a6;margin:12px 0 0;padding-left:2px}
+.equivalent-strip{border-top:0;border:1px solid #ffffff14;border-left:2px solid #c3ef9b;border-radius:0 8px 8px 0;background:#ffffff06;padding:18px 22px;margin:30px 0 0;font-size:.93rem;color:#c7d6cc}
+.equivalent-strip strong{color:#f3f5eb}
+@media(max-width:800px){.app-savings{grid-template-columns:1fr}.app-savings .savings-figures{font-size:1.35rem}}
+.apps-invitation{display:flex;align-items:center;justify-content:space-between;gap:48px;padding-top:65px}.apps-invitation>div{max-width:750px}.apps-invitation h3{font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.2;letter-spacing:-.04em;margin:15px 0}.apps-invitation p{color:#c7d6cc}.apps-invitation .btn{flex-shrink:0;margin-right:2px}
 @media(prefers-reduced-motion:no-preference){.reveal-ready{transition:opacity .65s ease,translate .65s cubic-bezier(.2,.65,.3,1)}.reveal-ready:not(.is-visible){opacity:0;translate:0 28px}.reveal-ready:focus-within{opacity:1;translate:none}}
 @media(max-width:800px){.app-showcase{padding:70px 0}.apps-heading{margin-bottom:25px}.app-story{grid-template-columns:1fr;gap:35px;padding:45px 0 55px}.app-story-reverse .app-story-copy,.app-story-reverse .app-device{order:initial}.app-story-copy{max-width:none}.app-device{width:min(75%,300px);transform:none}.apps-invitation{flex-direction:column;align-items:flex-start;gap:25px;padding-top:45px}.nav-links{gap:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{animation:none!important;transition:none!important}.reveal-ready:not(.is-visible){opacity:1;translate:none}}
