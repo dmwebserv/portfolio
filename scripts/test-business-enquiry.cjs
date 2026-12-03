@@ -33,6 +33,21 @@ assert(!/\d+%\s*(more|increase|uplift|growth)/i.test(proofText),'must not claim 
 assert(d.querySelector('.hero-relief'),'hero relief paragraph missing');
 assert(d.querySelector('.hero-relief').textContent.includes("don't have to"),'relief copy missing');
 assert.equal(d.querySelectorAll('a[href="#proof"]').length,2,'proof should be in desktop and mobile nav');
+// Self-hosted type must be present and referenced; no page may fall back to the old Inter stack.
+for(const file of ['assets/fonts.css','assets/fonts/archivo-latin-wght-normal.woff2','assets/fonts/source-sans-3-latin-wght-normal.woff2','assets/fonts/source-sans-3-latin-wght-italic.woff2'])assert(fs.existsSync(file),`missing font asset: ${file}`);
+assert(d.querySelector('link[href="assets/fonts.css"]'),'homepage must load the self-hosted font stylesheet');
+assert(!d.documentElement.outerHTML.includes('Inter, ui-sans-serif'),'homepage still uses the old Inter stack');
+// The apps section must argue cost against subscription apps, without inventing a saving figure.
+const appsText=d.querySelector('#apps').textContent;
+assert(/no\s+compulsory\s+subscription/i.test(appsText),'apps section must state no compulsory subscription');
+assert(/per month|a month/i.test(appsText),'apps section must reference monthly app pricing');
+assert(d.querySelector('.app-savings'),'apps cost comparison missing');
+assert(!/save \d|saving of £\d/i.test(appsText),'must not invent a savings figure');
+// No "first customer" framing anywhere customers can read.
+for(const file of ['index.html','thanks.html','terms.html','privacy-policy.html','refunds.html','order-received.html','404.html','uk-export.html']){
+  const txt=new JSDOM(fs.readFileSync(file,'utf8')).window.document.body.textContent;
+  assert(!/first (paid )?(customer|client)/i.test(txt),`first-customer framing in ${file}`);
+}
 for(const image of d.querySelectorAll('#apps img'))assert(fs.existsSync(image.getAttribute('src')));
 const t=new JSDOM(fs.readFileSync('thanks.html','utf8')).window.document;
 assert(t.body.textContent.includes('not an order confirmation or proof of inbox delivery'));
