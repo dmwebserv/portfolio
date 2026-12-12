@@ -77,6 +77,35 @@ for(const file of ['refunds.html','privacy-policy.html','terms.html']){
   const doc=new JSDOM(fs.readFileSync(file,'utf8')).window.document;
   assert(doc.querySelector('a[href="mailto:danny@dmwebservices.co.uk"]'),`no actionable contact link in ${file}`);
 }
+// FormSubmit wiring: a form that posts the wrong thing fails silently, so pin it down.
+{
+  const formNames=[...form.elements].map(e=>e.name).filter(Boolean);
+  // The honeypot silently drops any submission where it has a value, so it must
+  // never be reachable by autofill or the keyboard.
+  const honey=form.querySelector('[name="_honey"]');
+  assert(honey,'honeypot missing');
+  assert.equal(honey.getAttribute('tabindex'),'-1','honeypot must not be tabbable');
+  assert.equal(honey.getAttribute('autocomplete'),'off','browser autofill must not fill the honeypot');
+  assert.equal(honey.getAttribute('aria-hidden'),'true','honeypot must be hidden from assistive tech');
+  // Every visible field must carry a name, or FormSubmit leaves it out of the email.
+  for(const field of form.querySelectorAll('input,select,textarea')){
+    if(field.type==='submit'||field.type==='button')continue;
+    assert(field.getAttribute('name'),`field without a name would be dropped from the email: ${field.outerHTML.slice(0,80)}`);
+  }
+  assert(formNames.includes('name')&&formNames.includes('email')&&formNames.includes('message'),'core fields must be posted');
+  // Settings that would swallow real enquiries.
+  assert(!form.querySelector('[name="_honey"][value]'),'honeypot must have no value');
+  assert(!form.querySelector('[name="_blacklist"]'),'no blacklist: it discards real enquiries silently');
+}
+// The export form must not CC the inbox it already sends to.
+{
+  const exportDoc=new JSDOM(fs.readFileSync('uk-export.html','utf8')).window.document;
+  const f=exportDoc.querySelector('form[action*="formsubmit"]');
+  assert(f,'export form missing');
+  assert(!f.querySelector('[name="_cc"]'),'export form CCs its own inbox, doubling every enquiry');
+  const honey=f.querySelector('[name="_honey"]');
+  assert.equal(honey.getAttribute('autocomplete'),'off','export honeypot must not be autofilled');
+}
 // The UK export page is still linked and demoed; it must carry the same type and shape rules.
 {
   const exportHtml=fs.readFileSync('uk-export.html','utf8');
